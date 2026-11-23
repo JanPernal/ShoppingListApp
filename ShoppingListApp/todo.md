@@ -89,10 +89,10 @@ by then).
 ## Stage 0: project setup
 
 - [X] Fill in `.gitignore` for `.idea/` (it shows as untracked), first commit
-- [ ] Install `CommunityToolkit.Mvvm` **(known)**
-- [ ] Folders: `Models/`, `ViewModels/`, `Views/`, `Services/`, `Converters/` **(known)**
-- [ ] Remove template leftovers (`dotnet_bot.png`, the click counter in `MainPage`)
-- [ ] `ApplicationTitle` → `Lista zakupów`, set `ApplicationId` and signing like in CounterApp **(known)**
+- [X] Install `CommunityToolkit.Mvvm` **(known)**
+- [X] Folders: `Models/`, `ViewModels/`, `Views/`, `Services/`, `Converters/` **(known)**
+- [X] Remove template leftovers (`dotnet_bot.png`, the click counter in `MainPage`)
+- [X] `ApplicationTitle` → `Lista zakupów`, set `ApplicationId` and signing like in CounterApp **(known)**
 
 ## Grade 2: one list, products (dopuszczający)
 
