@@ -1,4 +1,5 @@
 ﻿using Microsoft.Extensions.Logging;
+using ShoppingListApp.Services;
 
 namespace ShoppingListApp;
 
@@ -18,7 +19,7 @@ public static class MauiProgram
 #if DEBUG
         builder.Logging.AddDebug();
 #endif
-
+        builder.Services.AddSingleton<IShoppingStorage, JsonShoppingStorage>();
         return builder.Build();
     }
 }

@@ -98,17 +98,17 @@ by then).
 
 Step 1: models and storage
 
-- [ ] `Models/Product.cs`, `Models/ShoppingList.cs` (plain data, see the table above) **(known)**
-- [ ] `IShoppingStorage` with `LoadListsAsync()` / `SaveListAsync(ShoppingList)` **(known pattern)**
-- [ ] `JsonShoppingStorage` with `JsonSerializer.SerializeAsync` / `DeserializeAsync` **(NEW)**
+- [X] `Models/Product.cs`, `Models/ShoppingList.cs` (plain data, see the table above) **(known)**
+- [X] `IShoppingStorage` with `LoadListsAsync()` / `SaveListAsync(ShoppingList)` **(known pattern)**
+- [X] `JsonShoppingStorage` with `JsonSerializer.SerializeAsync` / `DeserializeAsync` **(NEW)**
 - [ ] First start: no file → create one default list (for example "Moja lista") **(known)**
 - [ ] Register in `MauiProgram.cs` **(known)**
 
 Step 2: view models
 
-- [ ] `ProductViewModel`: `Name`, `Unit`, `QuantityText` (string), `IsBought`, `ToModel()` / `FromModel()` **(known)**
-- [ ] `Increment` / `Decrement` commands (+1 / −1, not below 0) **(known)**
-- [ ] `QuantityText` + `decimal.TryParse(..., CultureInfo.CurrentCulture, ...)` so `0,5` works **(NEW)**
+- [X] `ProductViewModel`: `Name`, `Unit`, `QuantityText` (string), `IsBought`, `ToModel()` / `FromModel()` **(known)**
+- [X] `Increment` / `Decrement` commands (+1 / −1, not below 0) **(known)**
+- [] `QuantityText` + `decimal.TryParse(..., CultureInfo.CurrentCulture, ...)` so `0,5` works **(NEW)**
 - [ ] `Changed` event → autosave **(known)**
 - [ ] `ListViewModel`: `Products`, form fields `NewProductName`, `NewProductUnit`, `AddProductCommand`,
   `DeleteProductCommand` with confirmation **(known)**
