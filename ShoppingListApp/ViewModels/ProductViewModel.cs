@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using ShoppingListApp.Models;
@@ -7,17 +8,31 @@ namespace ShoppingListApp.ViewModels;
 
 public partial class ProductViewModel : ObservableObject
 {
+    public event Action? Changed;
     public Guid Id { get; set; } = Guid.NewGuid();
-    public string Name { get; set; } = "";
-    public UnitOfMeasure Unit { get; set; }
+
+    [ObservableProperty]
+    private string name = "";
+
+    [ObservableProperty]
+    private UnitOfMeasure unit;
 
     [ObservableProperty] [NotifyCanExecuteChangedFor(nameof(DecrementCommand))]
     private decimal quantity;
 
-    public string QuantityText { get; set; } = "";
-    public bool IsBought { get; set; } = false;
-    public bool IsOptional { get; set; } = false;
-    public string Store { get; set; } = "";
+    [ObservableProperty]
+    private string quantityText = "0";
+
+    private bool _isUpdatingFromText;
+
+    [ObservableProperty]
+    private bool isBought = false;
+
+    [ObservableProperty]
+    private bool isOptional = false;
+
+    [ObservableProperty]
+    private string store = "";
     public Guid CategoryId { get; set; }
 
     [RelayCommand]
@@ -67,8 +82,23 @@ public partial class ProductViewModel : ObservableObject
         return Quantity > 0;
     }
 
-    // private string GetQuantityText(decimal quantity)
-    // {
-    //     return string.Format("{0} {1}", quantity, QuantityText);
-    // }
+    partial void OnQuantityChanged(decimal value)
+    {
+        if (!_isUpdatingFromText)
+        {
+            QuantityText = value.ToString("0.###", CultureInfo.CurrentCulture);
+        }
+        Changed?.Invoke(this, EventArgs.Empty);
+
+    }
+
+    partial void OnQuantityTextChanged(string value)
+    {
+        if (decimal.TryParse(value, Numberstyles.Number, CultureInfo.CurrentCulture, out var q) && q >= 0)
+        {
+            _isUpdatingFromText = true;
+            Quantity = q;
+            _isUpdatingFromText = false;
+        }
+    }
 }
