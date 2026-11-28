@@ -1,12 +1,35 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="ShoppingListApp.MainPage">
+             x:Class="ShoppingListApp.MainPage"
+             >
 
     <ScrollView>
         <VerticalStackLayout
             Padding="30,0"
             Spacing="25">
+            <Label Text="Nazwa" />
+            <Entry x:Name="NameEntry" Placeholder="Jabłka"/>
+
+            <Label Text="Ilość" />
+            <Entry x:Name="QuantityEntry" Placeholder="10"/>
+
+            <Label Text="Jednostka" />
+            <Picker x:Name="UnitPicker" Title="Choose a Unit">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>szt</x:String>
+                        <x:String>g</x:String>
+                        <x:String>kg</x:String>
+                        <x:String>ml</x:String>
+                        <x:String>l</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+
+            <Button Text="Dodaj" Clicked="OnAddClicked"/>
+
+
         </VerticalStackLayout>
     </ScrollView>
 

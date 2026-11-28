@@ -77,12 +77,7 @@
     </ItemGroup>
 
     <ItemGroup>
-      <Folder Include="Converters\" />
-      <Folder Include="Models\" />
       <Folder Include="Resources\Images\" />
-      <Folder Include="Services\" />
-      <Folder Include="ViewModels\" />
-      <Folder Include="Views\" />
     </ItemGroup>
 
 </Project>
