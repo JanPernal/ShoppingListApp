@@ -12,10 +12,10 @@
             <Entry x:Name="NameEntry" Placeholder="Jabłka"/>
 
             <Label Text="Ilość" />
-            <Entry x:Name="QuantityEntry" Placeholder="10"/>
+            <Entry x:Name="QuantityEntry" Placeholder="0" Keyboard="Numeric"/>
 
             <Label Text="Jednostka" />
-            <Picker x:Name="UnitPicker" Title="Choose a Unit">
+            <Picker x:Name="UnitPicker" SelectedIndex="0">
                 <Picker.ItemsSource>
                     <x:Array Type="{x:Type x:String}">
                         <x:String>szt</x:String>
@@ -28,6 +28,8 @@
             </Picker>
 
             <Button Text="Dodaj" Clicked="OnAddClicked"/>
+
+            <Label x:Name="StatusLabel" TextColor="Red"/>
 
 
         </VerticalStackLayout>
