@@ -1,43 +1,42 @@
 # ShoppingListApp – roadmap
 
-Last updated: 2026-11-04. `[x]` = done, `[ ]` = to do.
-Tags: **(known)** = you already did this in CounterApp, **(NEW)** = new thing to learn.
+Last updated: 2026-11-30. `[x]` = done, `[ ]` = to do.
+Tags: **(known)** = you did this in CounterApp, **(NEW)** = new thing to learn.
 
-## What you already know from CounterApp
+## How we work
 
-- MVVM with CommunityToolkit.Mvvm: `ObservableObject`, `[ObservableProperty]`, `[RelayCommand]`, `CanExecute`,
-  `NotifyCanExecuteChangedFor`, `partial void OnXChanged`
-- `ObservableCollection` + `CollectionView` + `DataTemplate`, `x:DataType` (compiled bindings)
-- `ContentView` as a card (`CounterCard`) that uses the item's `BindingContext`
-- `RelativeSource AncestorType` + `CommandParameter="{Binding .}"` (Delete button inside a list item)
-- Model ↔ ViewModel mapping (`ToModel()` / `FromModel()`)
-- Storage behind an interface (`ICounterStorage`), files in `FileSystem.AppDataDirectory`, `SemaphoreSlim` lock
-- Dependency injection in `MauiProgram.cs`, loading data in `OnAppearing`
-- Autosave through a `Changed` event from the item view model
-- Text input as `string` + `TryParse`, `DisplayAlertAsync` confirmation, `DataTrigger`, value converters, `OnIdiom`,
-  `SwipeView`, styles in `App.xaml` / `Styles.xaml`
+- You write every line yourself. Claude reviews and gives hints, not finished code.
+- One step at a time. After each step the app builds and runs, and you can explain what changed and why.
+- Commit after each finished step.
 
-## What is new in this project
+## Target app
 
-- **Nested data**: lists → categories → products (CounterApp had one flat list)
-- **JSON** with `System.Text.Json` instead of XML (good to learn, and it makes export/import easy)
-- **Shell navigation**: `TabBar`, `Routing.RegisterRoute`, `GoToAsync` with parameters, `IQueryAttributable`
-  (you skipped this in CounterApp, Step C)
-- **New controls**: `CheckBox`, `Picker`, `Editor` (multi-line text for recipe steps)
-- **Expand / collapse** a category (`IsExpanded` + `IsVisible` or a nested `BindableLayout`)
-- **Sorting and filtering** with LINQ (`OrderBy`, `ThenBy`, `Where`), keeping an `ObservableCollection` in order
-- **Decimal numbers** with Polish culture (`0,5 kg`): `decimal.TryParse` + `CultureInfo`
-- **Text decorations / looks**: `TextDecorations="Strikethrough"`, `Opacity`
-- **Platform features**: `Share.Default.RequestAsync(ShareFileRequest)` for export,
-  `FilePicker.Default.PickAsync(PickOptions)` for import
-- **Seeding** default data on first start (categories, 2 recipes)
-- Optional: `BindableProperty` on a `ContentView` (a "real" reusable control with its own properties)
+```
+TabBar
+├── "Listy"    → ListsPage (Kind = Shopping) ─┐
+└── "Przepisy" → ListsPage (Kind = Recipe)  ──┤ tap a list or recipe
+                                              ▼
+                     ListPage  (GoToAsync with ListId)
+                     ├── CategoryCard (expand/collapse)
+                     │    └── ProductCard  (✓, +/−, delete)
+                     └── "Dodaj" / tap product name
+                                              ▼
+                     ProductEditPage  (same page for add and edit)
+```
 
-## Design decisions (decide before coding)
+- Requirement 5 says "Zakładka z przepisami", so recipes get their **own tab**. Both tabs reuse the same page and
+  view model, filtered by `Kind`.
+- On the card: bought, quantity `+`/`−`, delete (required by grade 2).
+- On `ProductEditPage`: name, unit, category, store, optional. Today's `MainPage` form becomes this page.
 
-### Your idea: many lists + recipes as a kind of list
+| Layer | Classes |
+|---|---|
+| Models (plain data, saved as JSON) | `ShoppingList`, `Product`, `Category` |
+| Services | `IShoppingStorage` / `JsonShoppingStorage` (files), `ShoppingService` (singleton, grows from `ProductService`) |
+| ViewModels | `ListsViewModel`, `ListViewModel`, `CategoryViewModel`, `ProductViewModel`, `ProductEditViewModel` |
+| Views | `ListsPage`, `ListPage`, `ProductEditPage` + `ListCard`, `CategoryCard`, `ProductCard` |
 
-Good idea, and it covers requirement 5 (recipes tab) almost for free.
+### Models
 
 ```
 ShoppingList            Product                 Category
@@ -51,27 +50,15 @@ ShoppingList            Product                 Category
                         - CategoryId
 ```
 
-- One `ShoppingList` class for both. `Kind = Recipe` means: show `Description` (steps), hide the "bought" checkbox.
-- Categories are **global** (shared by all lists and recipes), so a recipe ingredient keeps its category when it is
-  copied into a shopping list.
-- "Import ingredients" = copy a recipe's products into a chosen shopping list with new `Id`s and `IsBought = false`.
-  If the list already has the same name + unit, add the quantity instead of making a duplicate.
-- Build the model with lists from the start, even if the first UI shows only one list. Adding lists later means
-  rewriting storage and view models.
+- Categories are **global** (shared by all lists and recipes).
+- "Import ingredients" = copy a recipe's products into a chosen list with new `Id`s and `IsBought = false`. Same
+  name + unit already there → add the quantity instead of a duplicate.
 
-### Storage
+### Rules
 
-- Requirement: files, **not .txt**. Use JSON (`System.Text.Json`).
-- Recommended layout in `FileSystem.AppDataDirectory`:
-  - `categories.json`
-  - `lists/{id}.json` (one file per list or recipe), so export just shares that one file
-- Same interface pattern as CounterApp: `IShoppingStorage` + `JsonShoppingStorage`.
-
-### Language (no "ponglisz")
-
-- All UI text in **Polish**, including buttons in alerts (`"Usuń"`, `"Anuluj"`, not `"Cancel"`).
-- Code (classes, properties, files) stays in **English**. Do not mix the two in one place (no `ProduktViewModel`).
-- Optional: keep all UI text in one place (`Resources/Strings` .resx or a static `Texts` class).
+- Files, **not .txt** → JSON (`System.Text.Json`) in `FileSystem.AppDataDirectory`: `categories.json` +
+  `lists/{id}.json`.
+- No "ponglisz": all UI text in **Polish** (also alert buttons: "Usuń", "Anuluj"), all code in **English**.
 
 ### Grades
 
@@ -79,147 +66,157 @@ ShoppingList            Product                 Category
 |---|---|
 | 2 (dopuszczający) | JSON files, MVVM, add product, product `ContentView` with all 5 features |
 | 3 (dostateczny) | + categories (create new, some predefined), category `ContentView` that expands, every product has a category |
-| 4 (dobry) | + 2 of the extra requirements |
-| 5 (bardzo dobry) | + 4 of the extra requirements |
+| 4 (dobry) | + 2 extra requirements |
+| 5 (bardzo dobry) | + 4 extra requirements |
 | 6 (celujący) | + all 6 extra requirements (req 6 needs req 1 or 3 first) |
 
-Recommended order for the extras: 4 → 1 → 3 → 6 → 5 → 2 (easiest first, export last because the file format is final
-by then).
+## Done so far
 
-## Stage 0: project setup
+- [x] Project setup: `.gitignore`, `CommunityToolkit.Mvvm`, folders, template leftovers removed
+- [x] Code-behind version: add product form, list page, shared `ProductService` singleton in DI
+- [x] Validation messages in one place (`GetStatusMessage` / `CanAdd` in the service), form clears after adding
+- [x] `ProductsListViewModel`: list bound with `BindingContext` + `{Binding Products}`, `x:DataType` on the page
 
-- [X] Fill in `.gitignore` for `.idea/` (it shows as untracked), first commit
-- [X] Install `CommunityToolkit.Mvvm` **(known)**
-- [X] Folders: `Models/`, `ViewModels/`, `Views/`, `Services/`, `Converters/` **(known)**
-- [X] Remove template leftovers (`dotnet_bot.png`, the click counter in `MainPage`)
-- [X] `ApplicationTitle` → `Lista zakupów`, set `ApplicationId` and signing like in CounterApp **(known)**
+## Step 1: `MainViewModel` (form → MVVM)
 
-## Grade 2: one list, products (dopuszczający)
+Part A: plain properties (half-works on purpose)
 
-Step 1: models and storage
+- [ ] `MainViewModel` gets `ProductService` in the constructor, registered in DI, injected into `MainPage`,
+  set as `BindingContext`
+- [ ] Plain `{ get; set; }` properties: name, quantity (string or decimal? think about it), unit, status message
+- [ ] Move the logic from `OnAddClicked` into `Add()` in the view model (uses properties, not controls)
+- [ ] Bind `Entry.Text`, `Picker.SelectedItem`, status `Label.Text`; remove all `x:Name`s
+- [ ] `OnAddClicked` only calls `Add()` (temporary)
+- [ ] Run: adding works, but the error does not show and the form does not clear. Explain why.
 
-- [ ] `Models/Product.cs`, `Models/ShoppingList.cs` (plain data, see the table above) **(known)**
-- [ ] `IShoppingStorage` with `LoadListsAsync()` / `SaveListAsync(ShoppingList)` **(known pattern)**
-- [ ] `JsonShoppingStorage` with `JsonSerializer.SerializeAsync` / `DeserializeAsync` **(NEW)**
-- [ ] First start: no file → create one default list (for example "Moja lista") **(known)**
-- [ ] Register in `MauiProgram.cs` **(known)**
+Part B: notify the screen by hand
 
-Step 2: view models
+- [ ] Inherit `ObservableObject`, write the status message as a full property with `SetProperty(ref ..., value)`
+- [ ] Run: the error shows now, the form still does not clear
 
-- [ ] `ProductViewModel`: `Name`, `Unit`, `QuantityText` (string), `IsBought`, `ToModel()` / `FromModel()` **(known)**
+Part C: let the toolkit write it
+
+- [ ] `partial` class, `[ObservableProperty] public partial string Name { get; set; }` for all properties
+- [ ] `[RelayCommand] private void Add()` → `Command="{Binding AddCommand}"`, delete `OnAddClicked`
+- [ ] Done when `MainPage.xaml.cs` has only `InitializeComponent()` + `BindingContext`
+- [ ] Fix build warning: `object sender` → `object? sender` (gone anyway once `OnAddClicked` is deleted)
+- [ ] Commit
+
+## Step 2: `ProductViewModel` + `ProductCard` (grade 2 UI)
+
+- [ ] `ProductViewModel` (one per product): `Name`, `Unit`, `QuantityText` (string), `IsBought`,
+  `FromModel()` / `ToModel()` **(known)**
 - [ ] `Increment` / `Decrement` commands (+1 / −1, not below 0) **(known)**
 - [ ] `QuantityText` + `decimal.TryParse(..., CultureInfo.CurrentCulture, ...)` so `0,5` works **(NEW)**
-- [ ] `Changed` event → autosave **(known)**
-- [ ] `ListViewModel`: `Products`, form fields `NewProductName`, `NewProductUnit`, `AddProductCommand`,
-  `DeleteProductCommand` with confirmation **(known)**
+- [ ] `ProductCard` ContentView: name, unit, quantity `Entry` with `−` / `+`, `CheckBox`, delete **(known + NEW)**
+- [ ] Bought look: `DataTrigger` on `IsBought` → `TextDecorations="Strikethrough"` + `Opacity="0.5"` **(NEW)**
+- [ ] Delete with confirmation in Polish (`DisplayAlertAsync`) **(known)**
+  (delete button inside the card: `RelativeSource AncestorType` + `CommandParameter="{Binding .}"`)
+- [ ] Bought products go to the end (`ObservableCollection.Move` or rebuild with `OrderBy(p => p.IsBought)`);
+  un-checking moves them back **(NEW)**
+- [ ] Unit list: `szt.`, `kg`, `g`, `l`, `ml`, `opak.`
+- [ ] Check `Keyboard="Numeric"` has a comma key on iPhone
+- [ ] Commit
 
-Step 3: `ProductCard` ContentView
+## Step 3: JSON storage (grade 2 requirement)
 
-- [ ] Name, unit, quantity `Entry` with `−` / `+` buttons **(known)**
-- [ ] `CheckBox` bound to `IsBought` **(NEW)**
-- [ ] Bought look: `DataTrigger` on `IsBought` → `TextDecorations="Strikethrough"` + `Opacity="0.5"` **(NEW + known)**
-- [ ] Delete button or swipe **(known)**
-- [ ] Unit chosen from a `Picker` (`szt.`, `kg`, `g`, `l`, `ml`, `opak.`) **(NEW)**
-- [ ] Keyboard: check `Keyboard="Numeric"` on iPhone has a comma key; if not, use the default keyboard as in
-  CounterApp
-
-Step 4: bought products go to the end
-
-- [ ] When `IsBought` changes, move the product to the end (`ObservableCollection.Move`) or rebuild the list sorted with
-  `OrderBy(p => p.IsBought)` **(NEW)**
-- [ ] Un-checking puts it back with the not-bought products
+- [ ] `Models/ShoppingList.cs` (with `Products`); store products **inside a list** even though there is only one
+  list for now, so step 5 does not rewrite storage
+- [ ] `IShoppingStorage` with `LoadListsAsync()` / `SaveListAsync(ShoppingList)` **(known pattern)**
+- [ ] `JsonShoppingStorage` with `JsonSerializer.SerializeAsync` / `DeserializeAsync` **(NEW)**
+- [ ] First start: no file → create one default list ("Moja lista") **(known)**
+- [ ] Autosave on change (`Changed` event from `ProductViewModel`) **(known)**
 - [ ] Test: add, check, change amount, delete, restart the app → everything is still there
-- [ ] Commit + push
+- [ ] Commit → **grade 2 done**
 
-Reading: System.Text.Json basics, CheckBox, Picker, TextDecorations, CultureInfo and number parsing.
+Reading: System.Text.Json basics, CultureInfo and number parsing.
 
-## Grade 3: categories (dostateczny)
+## Step 4: categories (grade 3)
 
 - [ ] `Models/Category.cs`, `categories.json`, predefined: Nabiał, Warzywa, Owoce, Pieczywo, Mięso, Napoje, Chemia,
   Inne **(NEW: seeding)**
-- [ ] Add a new category (name must not be empty or a duplicate) **(known: CanExecute)**
-- [ ] Product form: category `Picker` (required, so "Dodaj" is disabled without one) **(NEW + known)**
-- [ ] `CategoryViewModel`: `Name`, `IsExpanded`, `ToggleCommand`, `Products` of this category **(NEW)**
-- [ ] Build the groups in `ListViewModel`: products grouped by `CategoryId` (LINQ `GroupBy`) **(NEW)**
-- [ ] `CategoryCard` ContentView: header with name, product count and an arrow; tapping it expands / collapses **(NEW)**
-- [ ] Inside the card: `BindableLayout` of `ProductCard` with `IsVisible="{Binding IsExpanded}"` **(NEW)**
-  (a `CollectionView` inside a `CollectionView` scrolls badly, so use `BindableLayout` inside)
+- [ ] Add a new category (not empty, not a duplicate) **(known: CanExecute)**
+- [ ] Product form: category `Picker`, required ("Dodaj" disabled without one) **(known)**
+- [ ] `CategoryViewModel`: `Name`, `IsExpanded`, `ToggleCommand`, `Products` **(NEW)**
+- [ ] Group products by `CategoryId` (LINQ `GroupBy`) **(NEW)**
+- [ ] `CategoryCard` ContentView: header with name, product count, arrow; tap to expand / collapse **(NEW)**
+- [ ] Inside the card: `BindableLayout` of `ProductCard`, `IsVisible="{Binding IsExpanded}"` **(NEW)**
+  (`CollectionView` inside `CollectionView` scrolls badly)
 - [ ] "Bought go to the end" now works **per category**
-- [ ] Deleting a category: either not allowed when it has products, or move them to "Inne"
-- [ ] Test + commit
+- [ ] Deleting a category: not allowed when it has products, or move them to "Inne"
+- [ ] Test + commit → **grade 3 done**
 
 Reading: CollectionView grouping vs BindableLayout, LINQ GroupBy, TapGestureRecognizer.
 
-## Your extra: many lists
+## Step 5: many lists + navigation (your architecture)
 
-- [ ] `ListsPage` + `ListsViewModel`: all shopping lists ("Zakupy na poniedziałek", "Impreza") **(known pattern)**
-- [ ] Add, rename, delete a list **(known)**
-- [ ] Tap a list → `GoToAsync("list", new Dictionary<string, object> { ["ListId"] = id })` **(NEW)**
+- [ ] `ListsPage` + `ListsViewModel` with `ListCard`: all lists, add, rename, delete **(known pattern)**
+- [ ] `TabBar` with "Listy" and "Przepisy" (recipes tab filled in step 6, req 5) **(NEW)**
+- [ ] Tap a list → `GoToAsync(nameof(ListPage), new Dictionary<string, object> { ["ListId"] = id })` **(NEW)**
 - [ ] `ListPage` receives the id with `IQueryAttributable` and loads that list **(NEW)**
-- [ ] `Routing.RegisterRoute(nameof(ListPage), typeof(ListPage))` in `AppShell` **(NEW)**
-- [ ] Register pages and view models in DI, list detail as `Transient` **(NEW: lifetimes)**
-- [ ] `_loaded` flag or reload logic so going back does not duplicate data (from CounterApp Step D)
+- [ ] `Routing.RegisterRoute(nameof(ListPage), typeof(ListPage))` **(NEW)**
+- [ ] Move today's form into `ProductEditPage` (used for add **and** edit) **(NEW)**
+- [ ] DI lifetimes: services Singleton, detail pages + view models Transient **(NEW)**
+- [ ] Going back does not duplicate data (`_loaded` flag or reload)
+- [ ] Commit
 
-Reading: Shell navigation, passing data between pages, DI lifetimes (Singleton vs Transient).
+Reading: Shell navigation, passing data between pages, DI lifetimes.
 
-## Extra requirements
+## Step 6: extra requirements (order: 4 → 1 → 3 → 6 → 5 → 2)
 
 ### Req 4: optional product (easiest)
 
-- [ ] `IsOptional` in model + view model, a switch or checkbox in the form **(known)**
-- [ ] Clear look on the card: label "opcjonalny", italic, or a different color with `DataTrigger` **(known)**
+- [ ] `IsOptional` in model + view model, switch or checkbox on `ProductEditPage` **(known)**
+- [ ] Clear look on the card: "opcjonalny" label, italic or different color (`DataTrigger`) **(known)**
 
 ### Req 1: "Lista do sklepu" view
 
-- [ ] Toggle button on `ListPage` (or a second page) **(known: IsAddFormOpen idea)**
-- [ ] Shows only `!IsBought`, no category headers, but sorted by category (`OrderBy(category).ThenBy(name)`) **(NEW)**
-- [ ] Uses the **same** `ProductViewModel` objects, so checking an item updates both views
-- [ ] When an item is checked, it disappears from this view (refresh the filtered collection on `Changed`) **(NEW)**
+- [ ] Toggle on `ListPage` (or a second page)
+- [ ] Only `!IsBought`, no category headers, sorted by category then name (`OrderBy` / `ThenBy`) **(NEW)**
+- [ ] Uses the **same** `ProductViewModel` objects, so checking updates both views
+- [ ] Checked item disappears from this view **(NEW)**
 
 ### Req 3: store per product
 
-- [ ] `Store` on the product (`Picker` with Biedronka, Lidl, Selgros, Żabka, ... + "Dowolny") **(NEW: Picker)**
-- [ ] Optional: user can add their own stores (same as categories)
-- [ ] Store filter on the "Lista do sklepu" view: show only products for the chosen store
+- [ ] `Store` on the product (`Picker`: Biedronka, Lidl, Selgros, Żabka, ... + "Dowolny")
+- [ ] Optional: user can add stores (same as categories)
+- [ ] Store filter on the "Lista do sklepu" view
 
 ### Req 6: sorting (needs req 1 or 3)
 
-- [ ] `Picker` with: "Kategoria", "Nazwa", "Ilość" on the shop / store view **(NEW)**
-- [ ] One method `ApplySort()` with a `switch` on the chosen option, rebuilds the filtered collection
+- [ ] `Picker`: "Kategoria", "Nazwa", "Ilość" **(NEW)**
+- [ ] One `ApplySort()` method with a `switch`, rebuilds the filtered collection
 - [ ] Remember the choice (`Preferences.Default`) **(NEW, small)**
 
-### Req 5: recipes tab (your "recipe = list" idea)
+### Req 5: recipes tab
 
-- [ ] `AppShell` → `TabBar` with two tabs: "Listy" and "Przepisy" **(NEW)**
-- [ ] Recipes tab shows lists with `Kind = Recipe`, reusing `ListPage` in "recipe mode" (no checkbox, `Editor` for
+- [ ] "Przepisy" tab shows lists with `Kind = Recipe`; `ListPage` in recipe mode (no checkbox, `Editor` for
   steps) **(NEW: Editor)**
-- [ ] Add new recipe (name, ingredients with category and unit, steps)
-- [ ] At least 2 predefined recipes on first start (for example "Naleśniki", "Spaghetti bolognese") **(NEW: seeding)**
-- [ ] "Dodaj składniki do listy" → choose target list (`DisplayActionSheetAsync` or a `Picker`) → copy products, merge
-  same name + unit **(NEW)**
-- [ ] Optional: number of portions, quantities multiplied when importing
+- [ ] Add a new recipe (name, ingredients, steps)
+- [ ] At least 2 predefined recipes on first start ("Naleśniki", "Spaghetti bolognese") **(NEW: seeding)**
+- [ ] "Dodaj składniki do listy" → choose target list → copy products, merge same name + unit **(NEW)**
+- [ ] Optional: portions, quantities multiplied when importing
 
 ### Req 2: export / import
 
-- [ ] Export: save the list as `{name}.json` in `FileSystem.CacheDirectory`, then
-  `Share.Default.RequestAsync(new ShareFileRequest { Title = ..., File = new ShareFile(path) })` **(NEW)**
-- [ ] Import: `FilePicker.Default.PickAsync(new PickOptions { PickerTitle = "Wybierz listę" })`, read the stream,
-  deserialize **(NEW)**
-- [ ] Bad file → `try/catch (JsonException)` → Polish error message, app does not crash
-- [ ] Imported list gets new `Id`s; unknown categories are created (or mapped to "Inne") by **name**
-- [ ] Test: export on Mac, import on iPhone (AirDrop / Files)
+- [ ] Export: `{name}.json` in `FileSystem.CacheDirectory` → `Share.Default.RequestAsync(new ShareFileRequest { ... })`
+  **(NEW)**
+- [ ] Import: `FilePicker.Default.PickAsync(...)`, read, deserialize **(NEW)**
+- [ ] Bad file → `try/catch (JsonException)` → Polish error message, no crash
+- [ ] Imported list gets new `Id`s; unknown categories created or mapped to "Inne" by **name**
+- [ ] Test: export on Mac, import on iPhone
 
-## Polish / final
+## Final polish
 
-- [ ] Look (optional Figma first, as in CounterApp): cards, colors per category, icons (MaterialIcons font)
-- [ ] Check every screen for English text left in the UI
+- [ ] Look: cards, category colors, icons
+- [ ] Check every screen for English text in the UI
 - [ ] Empty states ("Brak produktów", "Brak list")
-- [ ] README with features and screenshots **(known)**
-- [ ] Optional: unit tests for sorting / merging logic (the logic in view models makes this possible)
+- [ ] README with features and screenshots
+- [ ] Optional: unit tests for sorting / merging logic
 
 ## Extra materials
 
 - .NET MAUI docs: Shell navigation, CollectionView, CheckBox, Picker, Share, File picker
-- System.Text.Json overview (serialize, deserialize, `JsonSerializerOptions { WriteIndented = true }`)
+- System.Text.Json overview
+- CommunityToolkit.Mvvm docs: ObservableObject, ObservableProperty, RelayCommand
 - dotnet/maui-samples
-- Enterprise Application Patterns using .NET MAUI (navigation chapter now)

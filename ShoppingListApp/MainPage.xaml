@@ -1,7 +1,9 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModels="clr-namespace:ShoppingListApp.ViewModels"
              x:Class="ShoppingListApp.MainPage"
+             x:DataType="viewModels:MainViewModel"
              >
 
     <ScrollView>
@@ -9,13 +11,13 @@
             Padding="30,0"
             Spacing="25">
             <Label Text="Nazwa" />
-            <Entry x:Name="NameEntry" Placeholder="Jabłka"/>
+            <Entry Placeholder="Jabłka" Text="{Binding Name}"/>
 
             <Label Text="Ilość" />
-            <Entry x:Name="QuantityEntry" Placeholder="0" Keyboard="Numeric"/>
+            <Entry Placeholder="0" Keyboard="Numeric" Text="{Binding QuantityText}"/>
 
             <Label Text="Jednostka" />
-            <Picker x:Name="UnitPicker" SelectedIndex="0">
+            <Picker SelectedItem="{Binding Unit}">
                 <Picker.ItemsSource>
                     <x:Array Type="{x:Type x:String}">
                         <x:String>szt</x:String>
@@ -27,9 +29,9 @@
                 </Picker.ItemsSource>
             </Picker>
 
-            <Button Text="Dodaj" Clicked="OnAddClicked"/>
+            <Button Text="Dodaj" Command="{Binding AddCommand}"/>
 
-            <Label x:Name="StatusLabel" TextColor="Red"/>
+            <Label Text="{Binding StatusMessage}" TextColor="Red"/>
 
 
         </VerticalStackLayout>
