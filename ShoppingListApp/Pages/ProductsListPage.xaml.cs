@@ -1,10 +1,12 @@
+using ShoppingListApp.ViewModels;
+
 namespace ShoppingListApp.Pages;
 
 public partial class ProductsListPage : ContentPage
 {
-    public ProductsListPage(ProductService products)
+    public ProductsListPage(ProductsListViewModel viewModel)
     {
         InitializeComponent();
-        ProductsList.ItemsSource = products.Products;
+        BindingContext = viewModel;
     }
 }

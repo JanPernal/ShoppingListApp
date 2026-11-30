@@ -2,9 +2,11 @@
 
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModels="clr-namespace:ShoppingListApp.ViewModels"
              x:Class="ShoppingListApp.Pages.ProductsListPage"
+             x:DataType="viewModels:ProductsListViewModel"
              xmlns:models = "clr-namespace:ShoppingListApp.Models" >
-    <CollectionView x:Name="ProductsList">
+    <CollectionView ItemsSource="{Binding Products}">
         <CollectionView.ItemTemplate>
             <DataTemplate x:DataType="models:ProductModel">
                 <Border Padding="12" Margin="10,5" StrokeShape="RoundRectangle 10">

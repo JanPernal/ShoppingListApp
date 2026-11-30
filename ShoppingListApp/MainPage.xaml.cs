@@ -1,4 +1,5 @@
 ﻿using ShoppingListApp.Models;
+using ShoppingListApp.Services;
 
 namespace ShoppingListApp;
 
@@ -11,7 +12,7 @@ public partial class MainPage : ContentPage
         _products = products;
     }
 
-    private void OnAddClicked(object sender, EventArgs e)
+    private void OnAddClicked(object? sender, EventArgs e)
     {
         string? unit = UnitPicker.SelectedItem as string;
         if (string.IsNullOrEmpty(unit)) unit = "szt";

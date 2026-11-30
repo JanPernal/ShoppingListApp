@@ -1,5 +1,7 @@
 ﻿using Microsoft.Extensions.Logging;
 using ShoppingListApp.Pages;
+using ShoppingListApp.Services;
+using ShoppingListApp.ViewModels;
 
 namespace ShoppingListApp;
 
@@ -22,6 +24,7 @@ public static class MauiProgram
         builder.Services.AddSingleton<ProductService>();
         builder.Services.AddTransient<MainPage>();
         builder.Services.AddTransient<ProductsListPage>();
+        builder.Services.AddTransient<ProductsListViewModel>();
         return builder.Build();
     }
 }

@@ -1,7 +1,7 @@
 using System.Collections.ObjectModel;
 using ShoppingListApp.Models;
 
-namespace ShoppingListApp;
+namespace ShoppingListApp.Services;
 
 public class ProductService
 {
@@ -14,9 +14,7 @@ public class ProductService
 
     public bool CanAdd(ProductModel product)
     {
-        return !string.IsNullOrWhiteSpace(product.Name) &&
-               !string.IsNullOrWhiteSpace(product.Unit) &&
-               product.Quantity > 0;
+        return string.IsNullOrEmpty(GetStatusMessage(product));
     }
 
     public string GetStatusMessage(ProductModel product)
