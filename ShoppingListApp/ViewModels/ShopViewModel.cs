@@ -63,8 +63,8 @@ public partial class ShopViewModel : ObservableObject
 
     private List<ProductModel> GetSortedProducts()
     {
-        List<ProductModel> visible = _products.Products.Where(IsVisible).ToList();
-        switch(SelectedStore)
+        List<ProductModel> visible = _products.Products.Where(p => IsVisible(p)).ToList();
+        switch (SelectedSort)
         {
             case "Nazwa":
             {

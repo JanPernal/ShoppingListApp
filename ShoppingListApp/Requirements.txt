@@ -19,9 +19,9 @@ ok- Każda kategoria powinna być zaprezentowana w formie ContentView i mieć mo
 ok-Każdy produkt musi być przypisany do jakiejś kategorii już istniejącej.
 
 Wymagania na wyższe oceny (na ocenę Dobrą muszą zostać zrealizowane 2 wymagania z poniższych, na Bardzo Dobrą - 4, a na celującą 6), przy czym wymagania 6. nie można wykonać jeśli wymaganie 1 lub 3 nie zostało zrealizowane:
-1. Możliwość generowania/przełączania widoku "Listy do sklepu" w której będą pokazane tylko produkty nieoznaczone jako kupione oraz bez podziału na kategorie, ale po kategoriach posortowane. W momencie zaznaczenia elementu jako kupiony powinien on zniknąć z tego widoku a na liście z kategoriami powinien być zaznaczony jako kupiony.
-2. Możliwość eksportu pliku do podzielnia się listą zakupową z innym użytkownikiem (funkcjonalność exportu i importu)
+ok 1. Możliwość generowania/przełączania widoku "Listy do sklepu" w której będą pokazane tylko produkty nieoznaczone jako kupione oraz bez podziału na kategorie, ale po kategoriach posortowane. W momencie zaznaczenia elementu jako kupiony powinien on zniknąć z tego widoku a na liście z kategoriami powinien być zaznaczony jako kupiony.
+ok 2. Możliwość eksportu pliku do podzielnia się listą zakupową z innym użytkownikiem (funkcjonalność exportu i importu)
 ok 3. Możliwość oznaczenia sklepu w jakim dany produkt użytkownik chce kupić (Biedronka, Selgros itp.) i generowania widoku listy tylko dla tego konkretnego sklepu.
 ok 4. Możliwość oznaczenia w czytelny sposób, że dany produkt w liście zakupowej jest opcjonalny.
-5. Zakładka z przepisami, w której możemy importować z przepisu potrzebne składniki do listy zakupów (Wraz z możliwością dodawania nowych przepisów, i przynajmniej dwoma predefiniowanymi przepisami)
-6. Możliwość sortowania wyboru sortowania produktów po kategoriach (w przypadku list już wygenerowanych do konkretnego sklepu lub listy produktów niekupionych), po nazwie, po ilości.
+ok 5. Zakładka z przepisami, w której możemy importować z przepisu potrzebne składniki do listy zakupów (Wraz z możliwością dodawania nowych przepisów, i przynajmniej dwoma predefiniowanymi przepisami)
+ok 6. Możliwość sortowania wyboru sortowania produktów po kategoriach (w przypadku list już wygenerowanych do konkretnego sklepu lub listy produktów niekupionych), po nazwie, po ilości.
