@@ -8,6 +8,7 @@ public partial class ProductViewModel : ObservableObject
 {
     private readonly ProductModel _product;
 
+    public event Action<ProductViewModel>? Changed;
     public event Action<ProductViewModel>? BoughtChanged;
 
     [ObservableProperty] private string name = string.Empty;
@@ -34,11 +35,13 @@ public partial class ProductViewModel : ObservableObject
     partial void OnQuantityChanged(decimal value)
     {
         _product.Quantity = value;
+        Changed?.Invoke(this);
     }
 
     partial void OnIsBoughtChanged(bool value)
     {
         _product.IsBought = value;
+        Changed?.Invoke(this);
         BoughtChanged?.Invoke(this);
     }
 

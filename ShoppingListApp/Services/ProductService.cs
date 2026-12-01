@@ -1,3 +1,4 @@
+using Java.Util;
 using ShoppingListApp.Models;
 
 namespace ShoppingListApp.Services;
@@ -5,6 +6,13 @@ namespace ShoppingListApp.Services;
 public class ProductService
 {
     public List<ProductModel> Products { get; } = new();
+    private readonly StorageService _storageService;
+    private bool _isLoaded;
+
+    public ProductService(StorageService storageService)
+    {
+        _storageService = storageService;
+    }
 
     public void Add(ProductModel product)
     {
@@ -34,5 +42,22 @@ public class ProductService
         }
 
         return statusMsg;
+    }
+
+    public async Task LoadAsync()
+    {
+        if (_isLoaded)
+        {
+            return;
+        }
+
+        List<ProductModel> loaded = await _storageService.LoadProductsAsync();
+        Products.AddRange(loaded);
+        _isLoaded = true;
+    }
+
+    public async Task SaveAsync()
+    {
+        await _storageService.SaveProductsAsync(Products);
     }
 }

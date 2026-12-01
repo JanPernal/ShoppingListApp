@@ -21,6 +21,7 @@ public static class MauiProgram
 #if DEBUG
         builder.Logging.AddDebug();
 #endif
+        builder.Services.AddSingleton<StorageService>();
         builder.Services.AddSingleton<ProductService>();
         builder.Services.AddTransient<MainPage>();
         builder.Services.AddTransient<ProductsListPage>();

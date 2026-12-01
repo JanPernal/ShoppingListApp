@@ -17,8 +17,9 @@ public partial class ProductsListViewModel : ObservableObject
         _products = products;
     }
 
-    public void Load()
+    public async Task LoadAsync()
     {
+        await _products.LoadAsync();
         Products.Clear();
         foreach (ProductModel model in _products.Products.OrderBy(p => p.IsBought))
         {
@@ -29,8 +30,14 @@ public partial class ProductsListViewModel : ObservableObject
     private void AddProduct(ProductModel model)
     {
         var product = new ProductViewModel(model);
+        product.Changed += SaveProducts;
         product.BoughtChanged += MoveProduct;
         Products.Add(product);
+    }
+
+    private async void SaveProducts(ProductViewModel product)
+    {
+        await _products.SaveAsync();
     }
 
     private void MoveProduct(ProductViewModel product)
@@ -47,9 +54,10 @@ public partial class ProductsListViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private void Delete(ProductViewModel product)
+    private async Task Delete(ProductViewModel product)
     {
         _products.Remove(product.GetModel());
         Products.Remove(product);
+        await _products.SaveAsync();
     }
 }

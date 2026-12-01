@@ -20,7 +20,7 @@ public partial class MainViewModel : ObservableObject
     [ObservableProperty] private string statusMessage = string.Empty;
 
     [RelayCommand]
-    private void Add()
+    private async Task Add()
     {
         var newProduct = new ProductModel()
         {
@@ -29,10 +29,13 @@ public partial class MainViewModel : ObservableObject
             IsBought = false,
             Unit = Unit,
         };
+
         StatusMessage = _products.GetStatusMessage(newProduct);
+
         if (_products.CanAdd(newProduct))
         {
             _products.Add(newProduct);
+            await _products.SaveAsync();
             Clear();
         }
     }
@@ -43,5 +46,10 @@ public partial class MainViewModel : ObservableObject
         QuantityText = string.Empty;
         Unit = "szt";
         StatusMessage = string.Empty;
+    }
+
+    public async Task LoadAsync()
+    {
+        await _products.LoadAsync();
     }
 }
