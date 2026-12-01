@@ -20,5 +20,9 @@
             Title="Kategorie"
             ContentTemplate="{DataTemplate pages:CategoriesPage}"
             Route="CategoriesPage" />
+        <ShellContent
+            Title="Sklepy"
+            ContentTemplate="{DataTemplate pages:StoresPage}"
+            Route="StoresPage"/>
     </TabBar>
 </Shell>

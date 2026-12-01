@@ -33,6 +33,10 @@
             <Picker Title="Wybierz kategorię"
                     ItemsSource="{Binding Categories}"
                     SelectedItem="{Binding Category}" />
+            <Label Text="Sklep" />
+            <Picker Title="Wybierz sklep"
+                    ItemsSource="{Binding Stores}"
+                    SelectedItem="{Binding Store}"/>
 
             <Button Text="Dodaj" Command="{Binding AddCommand}"/>
 

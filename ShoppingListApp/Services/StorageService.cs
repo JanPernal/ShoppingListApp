@@ -7,6 +7,7 @@ public class StorageService
 {
     private readonly string _productsPath = Path.Combine(FileSystem.AppDataDirectory, "products.json");
     private readonly string _categoriesPath = Path.Combine(FileSystem.AppDataDirectory, "categories.json");
+    private readonly string _storesPath = Path.Combine(FileSystem.AppDataDirectory, "stores.json");
 
     public async Task SaveProductsAsync(List<ProductModel> products)
     {
@@ -54,6 +55,30 @@ public class StorageService
         catch (JsonException)
         {
             return new List<CategoryModel>();
+        }
+    }
+
+    public async Task SaveStoresAsync(List<StoreModel> stores)
+    {
+        string json = JsonSerializer.Serialize(stores);
+        await File.WriteAllTextAsync(_storesPath, json);
+    }
+
+    public async Task<List<StoreModel>> LoadStoresAsync()
+    {
+        if (!File.Exists(_storesPath))
+        {
+            return new List<StoreModel>();
+        }
+
+        try
+        {
+            string json = await File.ReadAllTextAsync(_storesPath);
+            return JsonSerializer.Deserialize<List<StoreModel>>(json) ?? new List<StoreModel>();
+        }
+        catch (JsonException)
+        {
+            return new List<StoreModel>();
         }
     }
 }

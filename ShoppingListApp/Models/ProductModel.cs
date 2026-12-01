@@ -7,4 +7,5 @@ public class ProductModel
     public string Unit { get; set; } = "";
     public string Category { get; set; } = "Inne";
     public bool IsBought { get; set; }  = false;
+    public string Store { get; set; } = "Dowolny";
 }
