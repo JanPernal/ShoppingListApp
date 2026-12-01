@@ -15,20 +15,22 @@ public partial class MainViewModel : ObservableObject
     public ObservableCollection<string> Categories { get; } = new();
     public ObservableCollection<string> Stores { get; } = new();
 
+    [ObservableProperty] private string name = string.Empty;
+    [ObservableProperty] private string quantityText = string.Empty;
+    [ObservableProperty] private string unit = "szt";
+    [ObservableProperty] private string category = string.Empty;
+    [ObservableProperty] private string store = "Dowolny";
+    [ObservableProperty] private bool isOptional;
+    [ObservableProperty] private string statusMessage = string.Empty;
+
+    public decimal Quantity => decimal.TryParse(QuantityText, out decimal quantity) ? quantity : 0;
+
     public MainViewModel(ProductService products, CategoryService categories, StoreService stores)
     {
         _products = products;
         _categories = categories;
         _stores = stores;
     }
-
-    [ObservableProperty] private string name = string.Empty;
-    [ObservableProperty] private string quantityText = string.Empty;
-    public decimal Quantity => decimal.TryParse(QuantityText, out decimal quantity) ? quantity : 0;
-    [ObservableProperty] private string unit = "szt";
-    [ObservableProperty] private string category = string.Empty;
-    [ObservableProperty] private string store = string.Empty;
-    [ObservableProperty] private string statusMessage = string.Empty;
 
     [RelayCommand]
     private async Task Add()
@@ -38,6 +40,7 @@ public partial class MainViewModel : ObservableObject
             Name = Name,
             Quantity = Quantity,
             IsBought = false,
+            IsOptional = IsOptional,
             Unit = Unit,
             Category = Category,
             Store = Store
@@ -59,6 +62,7 @@ public partial class MainViewModel : ObservableObject
         QuantityText = string.Empty;
         Unit = "szt";
         Store = "Dowolny";
+        IsOptional = false;
         StatusMessage = string.Empty;
 
     }

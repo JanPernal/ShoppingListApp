@@ -16,13 +16,13 @@
             Title="Dodaj"
             ContentTemplate="{DataTemplate local:MainPage}"
             Route="MainPage" />
-        <ShellContent
-            Title="Kategorie"
-            ContentTemplate="{DataTemplate pages:CategoriesPage}"
-            Route="CategoriesPage" />
-        <ShellContent
-            Title="Sklepy"
-            ContentTemplate="{DataTemplate pages:StoresPage}"
-            Route="StoresPage"/>
+        <Tab Title="Ustawienia">
+            <ShellContent Title="Kategorie"
+                          ContentTemplate="{DataTemplate pages:CategoriesPage}"
+                          Route="CategoriesPage" />
+            <ShellContent Title="Sklepy"
+                          ContentTemplate="{DataTemplate pages:StoresPage}"
+                          Route="StoresPage" />
+        </Tab>
     </TabBar>
 </Shell>

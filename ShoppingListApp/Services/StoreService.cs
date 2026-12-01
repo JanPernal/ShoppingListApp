@@ -66,7 +66,7 @@ public class StoreService
 
     private void AddDefaultStores()
     {
-        string[] names = { "Dowolny" };
+        string[] names = { "Dowolny", "Biedronka", "Lidl", "Żabka", "Auchan", "Aldi" };
         foreach (string name in names)
         {
             Add(new StoreModel { Name = name });

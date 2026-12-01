@@ -39,7 +39,7 @@ public partial class ProductsListViewModel : ObservableObject
 
     private void AddProducts()
     {
-        foreach (ProductModel model in _products.Products.OrderBy(p => p.IsBought))
+        foreach (ProductModel model in _products.Products)
         {
             AddProduct(model);
         }

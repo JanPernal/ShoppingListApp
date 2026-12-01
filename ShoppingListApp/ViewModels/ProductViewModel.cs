@@ -16,6 +16,7 @@ public partial class ProductViewModel : ObservableObject
     [ObservableProperty] private string category = string.Empty;
     [ObservableProperty] private string store = string.Empty;
     [ObservableProperty] private bool isBought;
+    [ObservableProperty] private bool isOptional;
 
     [ObservableProperty][NotifyCanExecuteChangedFor(nameof(DecrementCommand))]
     private decimal quantity;
@@ -29,6 +30,7 @@ public partial class ProductViewModel : ObservableObject
         Store =  product.Store;
         Quantity = product.Quantity;
         IsBought = product.IsBought;
+        IsOptional = product.IsOptional;
     }
 
     public ProductModel GetModel()
@@ -64,5 +66,18 @@ public partial class ProductViewModel : ObservableObject
     private bool CanDecrement()
     {
         return Quantity >= 1;
+    }
+
+    public int GetSortOrder()
+    {
+        if (IsBought)
+        {
+            return 2;
+        }
+        if (IsOptional)
+        {
+            return 1;
+        }
+        return 0;
     }
 }

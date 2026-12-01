@@ -37,13 +37,16 @@
             <Picker Title="Wybierz sklep"
                     ItemsSource="{Binding Stores}"
                     SelectedItem="{Binding Store}"/>
-
+            <Grid ColumnDefinitions="Auto, Auto">
+                <Label Grid.Column="0"
+                       Text="Opcjonalny"
+                       VerticalOptions="Center"/>
+                <CheckBox Grid.Column="1"
+                          IsChecked="{Binding IsOptional}"
+                          VerticalOptions="Center" />
+            </Grid>
             <Button Text="Dodaj" Command="{Binding AddCommand}"/>
-
             <Label Text="{Binding StatusMessage}" TextColor="Red"/>
-
-
         </VerticalStackLayout>
     </ScrollView>
-
 </ContentPage>

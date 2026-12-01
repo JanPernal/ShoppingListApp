@@ -18,26 +18,28 @@ public partial class CategoryViewModel : ObservableObject
 
     public void AddProduct(ProductViewModel product)
     {
-        product.BoughtChanged += MoveProduct;
+        product.BoughtChanged += SortProducts;
         Products.Add(product);
+        SortProducts(product);
     }
 
     public void RemoveProduct(ProductViewModel product)
     {
-        product.BoughtChanged -= MoveProduct;
+        product.BoughtChanged -= SortProducts;
         Products.Remove(product);
     }
 
-    private void MoveProduct(ProductViewModel product)
+    private void SortProducts(ProductViewModel product)
     {
-        int oldIndex = Products.IndexOf(product);
-        if (product.IsBought)
+        List<ProductViewModel> sorted = Products.OrderBy(p => p.GetSortOrder()).ToList();
+
+        for (int newIndex = 0; newIndex < sorted.Count; newIndex++)
         {
-            Products.Move(oldIndex, Products.Count - 1);
-        }
-        else
-        {
-            Products.Move(oldIndex, 0);
+            int oldIndex = Products.IndexOf(sorted[newIndex]);
+            if (oldIndex != newIndex)
+            {
+                Products.Move(oldIndex, newIndex);
+            }
         }
     }
 
