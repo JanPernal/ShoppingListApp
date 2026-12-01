@@ -3,30 +3,16 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:viewModels="clr-namespace:ShoppingListApp.ViewModels"
+             xmlns:views="clr-namespace:ShoppingListApp.Views"
              x:Class="ShoppingListApp.Pages.ProductsListPage"
-             x:DataType="viewModels:ProductsListViewModel"
-             xmlns:models = "clr-namespace:ShoppingListApp.Models" >
+             x:DataType="viewModels:ProductsListViewModel">
     <CollectionView ItemsSource="{Binding Products}">
+        <CollectionView.EmptyView>
+            <Label Text="Brak produktów" HorizontalOptions="Center" Margin="20" />
+        </CollectionView.EmptyView>
         <CollectionView.ItemTemplate>
-            <DataTemplate x:DataType="models:ProductModel">
-                <Border Padding="12" Margin="10,5" StrokeShape="RoundRectangle 10">
-                    <Grid ColumnDefinitions="*,Auto,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="10">
-
-                        <Label Grid.Row="0" Grid.Column="0"
-                               Text="{Binding Name}"
-                               FontSize="18" FontAttributes="Bold" />
-
-                        <Label Grid.Row="1" Grid.Column="0"
-                               Text="{Binding Quantity}"
-                               FontSize="13" TextColor="Gray" />
-                        <Label Grid.Row="1" Grid.Column="1"
-                               Text="{Binding Unit}"/>
-
-                        <CheckBox Grid.RowSpan="2" Grid.Column="2"
-                                  IsChecked="{Binding IsBought}"
-                                  VerticalOptions="Center" />
-                    </Grid>
-                </Border>
+            <DataTemplate x:DataType="viewModels:ProductViewModel">
+                <views:ProductCard />
             </DataTemplate>
         </CollectionView.ItemTemplate>
     </CollectionView>

@@ -1,15 +1,19 @@
-using System.Collections.ObjectModel;
 using ShoppingListApp.Models;
 
 namespace ShoppingListApp.Services;
 
 public class ProductService
 {
-    public ObservableCollection<ProductModel> Products { get; } = new();
+    public List<ProductModel> Products { get; } = new();
 
     public void Add(ProductModel product)
     {
        Products.Add(product);
+    }
+
+    public void Remove(ProductModel product)
+    {
+        Products.Remove(product);
     }
 
     public bool CanAdd(ProductModel product)

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModels="clr-namespace:ShoppingListApp.ViewModels"
+             x:Class="ShoppingListApp.Views.ProductCard"
+             x:DataType="viewModels:ProductViewModel">
+    <Border Padding="10" Margin="10,5" StrokeShape="RoundRectangle 10">
+        <!-- Ustawienie większej przezroczystości produktu gdy jest kupiony -->
+        <Border.Triggers>
+            <DataTrigger TargetType="Border" Binding="{Binding IsBought}" Value="True">
+                <Setter Property="Opacity" Value="0.5" />
+            </DataTrigger>
+        </Border.Triggers>
+
+        <Grid ColumnDefinitions="Auto,*,40,60,40,Auto" ColumnSpacing="5">
+
+            <CheckBox Grid.Column="0"
+                      IsChecked="{Binding IsBought}"
+                      VerticalOptions="Center" />
+
+            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                <Label Text="{Binding Name}" FontSize="16" FontAttributes="Bold">
+                    <!-- Przekreślenie nazwy produktu gdy został kupiony -->
+                    <Label.Triggers>
+                        <DataTrigger TargetType="Label" Binding="{Binding IsBought}" Value="True">
+                            <Setter Property="TextDecorations" Value="Strikethrough" />
+                        </DataTrigger>
+                    </Label.Triggers>
+                </Label>
+                <Label Text="{Binding Unit}" FontSize="12" TextColor="Gray" />
+            </VerticalStackLayout>
+
+            <Button Grid.Column="2" Text="−" Padding="0"
+                    Command="{Binding DecrementCommand}" />
+
+            <Entry Grid.Column="3" Keyboard="Numeric"
+                   HorizontalTextAlignment="Center"
+                   Text="{Binding Quantity}" />
+
+            <Button Grid.Column="4" Text="+" Padding="0"
+                    Command="{Binding IncrementCommand}" />
+
+            <!-- Zmiana źródła Komendy do vm listy bo DeleteCommand jest w ProductListViewModel
+                Za pomocą . przekazujemy obiekt obecnego viewmodelu konkretnego produktu -->
+            <Button Grid.Column="5" Text="Usuń" Padding="8,0"
+                    BackgroundColor="IndianRed"
+                    Command="{Binding Source={RelativeSource AncestorType={x:Type viewModels:ProductsListViewModel}}, Path=DeleteCommand, x:DataType=viewModels:ProductsListViewModel}"
+                    CommandParameter="{Binding .}" />
+        </Grid>
+    </Border>
+</ContentView>
