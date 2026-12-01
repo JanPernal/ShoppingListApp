@@ -28,7 +28,16 @@
                         </DataTrigger>
                     </Label.Triggers>
                 </Label>
-                <Label Text="{Binding Unit}" FontSize="12" TextColor="Gray" />
+                <HorizontalStackLayout Spacing="5">
+                    <Label Text="{Binding Unit}" FontSize="12" TextColor="Gray" />
+                    <Label Text="·" FontSize="12" TextColor="Gray" />
+                    <Label Text="{Binding Store}" FontSize="12" TextColor="Gray" />
+                </HorizontalStackLayout>
+                <Label Text="opcjonalny"
+                       FontSize="12"
+                       FontAttributes="Italic"
+                       TextColor="Orange"
+                       IsVisible="{Binding IsOptional}" />
             </VerticalStackLayout>
 
             <Button Grid.Column="2" Text="−" Padding="0"
