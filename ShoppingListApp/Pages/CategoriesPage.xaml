@@ -4,23 +4,32 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:viewModels="clr-namespace:ShoppingListApp.ViewModels"
              x:Class="ShoppingListApp.Pages.CategoriesPage"
-             x:DataType="viewModels:CategoriesViewModel">
-    <Grid RowDefinitions="Auto,*" Padding="30,10">
-        <VerticalStackLayout Grid.Row="0" Spacing="10">
-            <Label Text="Nowa kategoria" />
-            <Entry Placeholder="np. Elektronika" Text="{Binding Name}" />
-            <Button Text="Dodaj kategorię" Command="{Binding AddCommand}" />
-            <Label Text="{Binding StatusMessage}" TextColor="Red" />
-        </VerticalStackLayout>
+             x:DataType="viewModels:CategoriesViewModel"
+             Title="Ustawienia"
+             Padding="18,0">
+    <CollectionView ItemsSource="{Binding Categories}">
+        <CollectionView.ItemsLayout>
+            <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
+        </CollectionView.ItemsLayout>
 
-        <CollectionView Grid.Row="1" ItemsSource="{Binding Categories}">
-            <CollectionView.ItemTemplate>
-                <DataTemplate x:DataType="x:String">
-                    <Border Padding="12" Margin="0,5" StrokeShape="RoundRectangle 10">
-                        <Label Text="{Binding .}" FontSize="16" />
-                    </Border>
-                </DataTemplate>
-            </CollectionView.ItemTemplate>
-        </CollectionView>
-    </Grid>
+        <CollectionView.Header>
+            <VerticalStackLayout Padding="0,18,0,18" Spacing="12">
+                <Border Style="{StaticResource Card}" Padding="28,20">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                        <Entry Grid.Column="0" Placeholder="Nazwa kategorii" Text="{Binding Name}" />
+                        <Button Grid.Column="1" Text="Dodaj" Command="{Binding AddCommand}" />
+                    </Grid>
+                </Border>
+                <Label Text="{Binding StatusMessage}" Style="{StaticResource Error}" Margin="12,0" />
+            </VerticalStackLayout>
+        </CollectionView.Header>
+
+        <CollectionView.ItemTemplate>
+            <DataTemplate x:DataType="x:String">
+                <Border Style="{StaticResource ItemCard}" Padding="24,16">
+                    <Label Text="{Binding .}" Style="{StaticResource ItemTitle}" />
+                </Border>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+    </CollectionView>
 </ContentPage>

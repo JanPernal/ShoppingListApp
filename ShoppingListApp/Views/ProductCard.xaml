@@ -5,7 +5,7 @@
              xmlns:viewModels="clr-namespace:ShoppingListApp.ViewModels"
              x:Class="ShoppingListApp.Views.ProductCard"
              x:DataType="viewModels:ProductViewModel">
-    <Border Padding="10" Margin="10,5" StrokeShape="RoundRectangle 10">
+    <Border Style="{StaticResource ItemCard}">
         <!-- Ustawienie większej przezroczystości produktu gdy jest kupiony -->
         <Border.Triggers>
             <DataTrigger TargetType="Border" Binding="{Binding IsBought}" Value="True">
@@ -13,14 +13,14 @@
             </DataTrigger>
         </Border.Triggers>
 
-        <Grid ColumnDefinitions="Auto,*,40,60,40,Auto" ColumnSpacing="5">
+        <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="6">
 
             <CheckBox Grid.Column="0"
                       IsChecked="{Binding IsBought}"
                       VerticalOptions="Center" />
 
-            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
-                <Label Text="{Binding Name}" FontSize="16" FontAttributes="Bold">
+            <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                <Label Text="{Binding Name}" Style="{StaticResource ItemTitle}">
                     <!-- Przekreślenie nazwy produktu gdy został kupiony -->
                     <Label.Triggers>
                         <DataTrigger TargetType="Label" Binding="{Binding IsBought}" Value="True">
@@ -28,32 +28,33 @@
                         </DataTrigger>
                     </Label.Triggers>
                 </Label>
-                <HorizontalStackLayout Spacing="5">
-                    <Label Text="{Binding Unit}" FontSize="12" TextColor="Gray" />
-                    <Label Text="·" FontSize="12" TextColor="Gray" />
-                    <Label Text="{Binding Store}" FontSize="12" TextColor="Gray" />
+                <HorizontalStackLayout Spacing="4">
+                    <Label Text="{Binding Unit}" Style="{StaticResource Caption}" />
+                    <Label Text="·" Style="{StaticResource Caption}" />
+                    <Label Text="{Binding Store}" Style="{StaticResource Caption}" />
                 </HorizontalStackLayout>
-                <Label Text="opcjonalny"
-                       FontSize="12"
-                       FontAttributes="Italic"
-                       TextColor="Orange"
-                       IsVisible="{Binding IsOptional}" />
+                <Label Text="opcjonalny" Style="{StaticResource Optional}" IsVisible="{Binding IsOptional}" />
             </VerticalStackLayout>
 
-            <Button Grid.Column="2" Text="−" Padding="0"
-                    Command="{Binding DecrementCommand}" />
-
-            <Entry Grid.Column="3" Keyboard="Numeric"
-                   HorizontalTextAlignment="Center"
-                   Text="{Binding Quantity}" />
-
-            <Button Grid.Column="4" Text="+" Padding="0"
-                    Command="{Binding IncrementCommand}" />
+            <!-- "Pigułka" z przyciskami - i + jak w CounterApp -->
+            <Border Grid.Column="2" Style="{StaticResource Pill}">
+                <HorizontalStackLayout>
+                    <Button Text="−" Style="{StaticResource PillMinus}"
+                            Command="{Binding DecrementCommand}" />
+                    <Entry WidthRequest="40" Keyboard="Numeric"
+                           FontFamily="InterExtraBold"
+                           HorizontalTextAlignment="Center"
+                           BackgroundColor="Transparent"
+                           Text="{Binding Quantity}" />
+                    <Button Text="+" Style="{StaticResource PillPlus}"
+                            Command="{Binding IncrementCommand}" />
+                </HorizontalStackLayout>
+            </Border>
 
             <!-- Zmiana źródła Komendy do vm listy bo DeleteCommand jest w ProductListViewModel
                 Za pomocą . przekazujemy obiekt obecnego viewmodelu konkretnego produktu -->
-            <Button Grid.Column="5" Text="Usuń" Padding="8,0"
-                    BackgroundColor="IndianRed"
+            <!-- MaterialIcons Delete-Icon -->
+            <Button Grid.Column="3" Text="&#xE872;" Style="{StaticResource DeleteButton}"
                     Command="{Binding Source={RelativeSource AncestorType={x:Type viewModels:ProductsListViewModel}}, Path=DeleteCommand, x:DataType=viewModels:ProductsListViewModel}"
                     CommandParameter="{Binding .}" />
         </Grid>

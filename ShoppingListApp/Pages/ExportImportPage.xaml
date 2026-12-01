@@ -4,14 +4,27 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:viewModels="clr-namespace:ShoppingListApp.ViewModels"
              x:Class="ShoppingListApp.Pages.ExportImportPage"
-             x:DataType="viewModels:ExportImportViewModel">
-    <VerticalStackLayout Padding="30,20" Spacing="15">
-        <Label Text="Zapisz listę zakupów do pliku, aby udostępnić ją innej osobie." />
-        <Button Text="Eksportuj listę" Command="{Binding ExportCommand}" />
+             x:DataType="viewModels:ExportImportViewModel"
+             Title="Ustawienia">
+    <VerticalStackLayout Padding="18,18,18,24" Spacing="18">
+        <Border Style="{StaticResource Card}">
+            <VerticalStackLayout Spacing="12">
+                <Label Text="Eksport" Style="{StaticResource CardTitle}" />
+                <Label Text="Zapisz listę zakupów do pliku, aby udostępnić ją innej osobie."
+                       Style="{StaticResource Caption}" />
+                <Button Text="Eksportuj listę" Command="{Binding ExportCommand}" />
+            </VerticalStackLayout>
+        </Border>
 
-        <Label Text="Wczytaj listę z pliku. Produkty zostaną dodane do obecnej listy." Margin="0,20,0,0" />
-        <Button Text="Importuj listę" Command="{Binding ImportCommand}" />
+        <Border Style="{StaticResource Card}">
+            <VerticalStackLayout Spacing="12">
+                <Label Text="Import" Style="{StaticResource CardTitle}" />
+                <Label Text="Wczytaj listę z pliku. Produkty zostaną dodane do obecnej listy."
+                       Style="{StaticResource Caption}" />
+                <Button Text="Importuj listę" Command="{Binding ImportCommand}" />
+            </VerticalStackLayout>
+        </Border>
 
-        <Label Text="{Binding StatusMessage}" TextColor="Green" />
+        <Label Text="{Binding StatusMessage}" Style="{StaticResource Success}" Margin="12,0" />
     </VerticalStackLayout>
 </ContentPage>

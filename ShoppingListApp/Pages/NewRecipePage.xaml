@@ -8,56 +8,61 @@
              x:DataType="viewModels:NewRecipeViewModel"
              Title="Nowy przepis">
     <ScrollView>
-        <VerticalStackLayout Padding="30,10" Spacing="10">
-            <Label Text="Nazwa przepisu" />
-            <Entry Placeholder="np. Pierogi" Text="{Binding Name}" />
+        <VerticalStackLayout Padding="18,12,18,24" Spacing="18">
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="8">
+                    <Entry Placeholder="Nazwa przepisu" Text="{Binding Name}" />
+                    <Editor Placeholder="Sposób przygotowania" HeightRequest="110" Text="{Binding Description}" />
+                </VerticalStackLayout>
+            </Border>
 
-            <Label Text="Sposób przygotowania" />
-            <Editor Text="{Binding Description}" HeightRequest="100" Placeholder="Opisz kroki..." />
-
-            <Label Text="Składniki" FontSize="18" FontAttributes="Bold" Margin="0,10,0,0" />
-            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Ingredients}">
+            <Label Text="Składniki" Style="{StaticResource CardTitle}" Margin="12,0" />
+            <VerticalStackLayout Spacing="4" Margin="12,0" BindableLayout.ItemsSource="{Binding Ingredients}">
                 <BindableLayout.EmptyView>
-                    <Label Text="Brak składników" TextColor="Gray" />
+                    <Label Text="Brak składników" Style="{StaticResource Caption}" />
                 </BindableLayout.EmptyView>
                 <BindableLayout.ItemTemplate>
                     <DataTemplate x:DataType="models:ProductModel">
-                        <HorizontalStackLayout Spacing="5">
-                            <Label Text="•" />
-                            <Label Text="{Binding Name}" />
-                            <Label Text="{Binding Quantity}" TextColor="Gray" />
-                            <Label Text="{Binding Unit}" TextColor="Gray" />
-                            <Label Text="{Binding Category}" TextColor="Gray" />
-                        </HorizontalStackLayout>
+                        <Grid ColumnDefinitions="*,Auto">
+                            <VerticalStackLayout>
+                                <Label Text="{Binding Name}" Style="{StaticResource Body}" />
+                                <Label Text="{Binding Category}" Style="{StaticResource Caption}" />
+                            </VerticalStackLayout>
+                            <HorizontalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
+                                <Label Text="{Binding Quantity}" Style="{StaticResource Caption}" />
+                                <Label Text="{Binding Unit}" Style="{StaticResource Caption}" />
+                            </HorizontalStackLayout>
+                        </Grid>
                     </DataTemplate>
                 </BindableLayout.ItemTemplate>
             </VerticalStackLayout>
 
-            <Border Padding="10" StrokeShape="RoundRectangle 10">
-                <VerticalStackLayout Spacing="5">
-                    <Label Text="Nowy składnik" FontAttributes="Bold" />
-                    <Entry Placeholder="Nazwa" Text="{Binding IngredientName}" />
-                    <Entry Placeholder="Ilość" Keyboard="Numeric" Text="{Binding IngredientQuantityText}" />
-                    <Picker SelectedItem="{Binding IngredientUnit}">
-                        <Picker.ItemsSource>
-                            <x:Array Type="{x:Type x:String}">
-                                <x:String>szt</x:String>
-                                <x:String>g</x:String>
-                                <x:String>kg</x:String>
-                                <x:String>ml</x:String>
-                                <x:String>l</x:String>
-                            </x:Array>
-                        </Picker.ItemsSource>
-                    </Picker>
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="8">
+                    <Entry Placeholder="Nazwa składnika" Text="{Binding IngredientName}" />
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <Entry Grid.Column="0" Placeholder="Ilość" Keyboard="Numeric" Text="{Binding IngredientQuantityText}" />
+                        <Picker Grid.Column="1" Title="Jednostka" SelectedItem="{Binding IngredientUnit}">
+                            <Picker.ItemsSource>
+                                <x:Array Type="{x:Type x:String}">
+                                    <x:String>szt</x:String>
+                                    <x:String>g</x:String>
+                                    <x:String>kg</x:String>
+                                    <x:String>ml</x:String>
+                                    <x:String>l</x:String>
+                                </x:Array>
+                            </Picker.ItemsSource>
+                        </Picker>
+                    </Grid>
                     <Picker Title="Wybierz kategorię"
                             ItemsSource="{Binding Categories}"
                             SelectedItem="{Binding IngredientCategory}" />
-                    <Button Text="Dodaj składnik" Command="{Binding AddIngredientCommand}" />
+                    <Button Text="Dodaj składnik" Command="{Binding AddIngredientCommand}" Margin="0,8,0,0" />
                 </VerticalStackLayout>
             </Border>
 
-            <Label Text="{Binding StatusMessage}" TextColor="Red" />
-            <Button Text="Zapisz przepis" Command="{Binding SaveCommand}" />
+            <Label Text="{Binding StatusMessage}" Style="{StaticResource Error}" Margin="12,0" />
+            <Button Text="Zapisz przepis" Command="{Binding SaveCommand}" HeightRequest="56" CornerRadius="28" />
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

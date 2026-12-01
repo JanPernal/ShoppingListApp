@@ -7,24 +7,53 @@
     xmlns:pages="clr-namespace:ShoppingListApp.Pages"
     Title="Lista zakupów">
 
+    <!-- Ikony z czcionki MaterialIcons, tak samo jak przyciski w aplikacji -->
     <TabBar>
         <ShellContent
             Title="Lista"
             ContentTemplate="{DataTemplate pages:ProductsListPage}"
-            Route="ProductsListPage" />
+            Route="ProductsListPage">
+            <ShellContent.Icon>
+                <!-- list -->
+                <FontImageSource FontFamily="MaterialIcons" Glyph="&#xE896;" />
+            </ShellContent.Icon>
+        </ShellContent>
+
         <ShellContent
             Title="Sklep"
             ContentTemplate="{DataTemplate pages:ShopPage}"
-            Route="ShopPage" />
+            Route="ShopPage">
+            <ShellContent.Icon>
+                <!-- shopping_cart -->
+                <FontImageSource FontFamily="MaterialIcons" Glyph="&#xE8CC;" />
+            </ShellContent.Icon>
+        </ShellContent>
+
         <ShellContent
             Title="Dodaj"
             ContentTemplate="{DataTemplate local:MainPage}"
-            Route="MainPage" />
+            Route="MainPage">
+            <ShellContent.Icon>
+                <!-- add_circle -->
+                <FontImageSource FontFamily="MaterialIcons" Glyph="&#xE147;" />
+            </ShellContent.Icon>
+        </ShellContent>
+
         <ShellContent
             Title="Przepisy"
             ContentTemplate="{DataTemplate pages:RecipesPage}"
-            Route="RecipesPage" />
+            Route="RecipesPage">
+            <ShellContent.Icon>
+                <!-- restaurant_menu -->
+                <FontImageSource FontFamily="MaterialIcons" Glyph="&#xE561;" />
+            </ShellContent.Icon>
+        </ShellContent>
+
         <Tab Title="Ustawienia">
+            <Tab.Icon>
+                <!-- settings -->
+                <FontImageSource FontFamily="MaterialIcons" Glyph="&#xE8B8;" />
+            </Tab.Icon>
             <ShellContent Title="Kategorie"
                           ContentTemplate="{DataTemplate pages:CategoriesPage}"
                           Route="CategoriesPage" />

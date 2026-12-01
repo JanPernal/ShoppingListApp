@@ -6,32 +6,30 @@
              xmlns:views="clr-namespace:ShoppingListApp.Views"
              x:Class="ShoppingListApp.Views.CategoryCard"
              x:DataType="viewModels:CategoryViewModel">
-    <VerticalStackLayout Margin="0,5">
-        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10" Padding="15,10"
-              BackgroundColor="{AppThemeBinding Light=#E8E8E8, Dark=#333333}">
+    <VerticalStackLayout Spacing="10">
+        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8" Padding="8,12,4,0">
             <Grid.GestureRecognizers>
                 <TapGestureRecognizer Command="{Binding ToggleCommand}" />
             </Grid.GestureRecognizers>
 
             <Label Grid.Column="0" Text="{Binding Name}"
-                   FontSize="18" FontAttributes="Bold" VerticalOptions="Center" />
+                   Style="{StaticResource CardTitle}" VerticalOptions="Center" />
 
             <Label Grid.Column="1" Text="{Binding Products.Count}"
-                   TextColor="Gray" VerticalOptions="Center" />
+                   Style="{StaticResource Caption}" VerticalOptions="Center" />
 
-            <Label Grid.Column="2" VerticalOptions="Center">
+            <!-- MaterialIcons strzałka w dół. Gdy kategoria jest zwinięta, obraca się w prawo -->
+            <Label Grid.Column="2" Text="&#xE5CF;" Style="{StaticResource Icon}">
                 <Label.Triggers>
-                    <DataTrigger TargetType="Label" Binding="{Binding IsExpanded}" Value="True">
-                        <Setter Property="Text" Value="▼" />
-                    </DataTrigger>
                     <DataTrigger TargetType="Label" Binding="{Binding IsExpanded}" Value="False">
-                        <Setter Property="Text" Value="▶" />
+                        <Setter Property="Rotation" Value="-90" />
                     </DataTrigger>
                 </Label.Triggers>
             </Label>
         </Grid>
 
         <VerticalStackLayout IsVisible="{Binding IsExpanded}"
+                             Spacing="10"
                              BindableLayout.ItemsSource="{Binding Products}">
             <BindableLayout.ItemTemplate>
                 <DataTemplate x:DataType="viewModels:ProductViewModel">
