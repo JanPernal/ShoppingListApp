@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModels="clr-namespace:ShoppingListApp.ViewModels"
+             xmlns:models="clr-namespace:ShoppingListApp.Models"
+             x:Class="ShoppingListApp.Pages.NewRecipePage"
+             x:DataType="viewModels:NewRecipeViewModel"
+             Title="Nowy przepis">
+    <ScrollView>
+        <VerticalStackLayout Padding="30,10" Spacing="10">
+            <Label Text="Nazwa przepisu" />
+            <Entry Placeholder="np. Pierogi" Text="{Binding Name}" />
+
+            <Label Text="Sposób przygotowania" />
+            <Editor Text="{Binding Description}" HeightRequest="100" Placeholder="Opisz kroki..." />
+
+            <Label Text="Składniki" FontSize="18" FontAttributes="Bold" Margin="0,10,0,0" />
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Ingredients}">
+                <BindableLayout.EmptyView>
+                    <Label Text="Brak składników" TextColor="Gray" />
+                </BindableLayout.EmptyView>
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="models:ProductModel">
+                        <HorizontalStackLayout Spacing="5">
+                            <Label Text="•" />
+                            <Label Text="{Binding Name}" />
+                            <Label Text="{Binding Quantity}" TextColor="Gray" />
+                            <Label Text="{Binding Unit}" TextColor="Gray" />
+                            <Label Text="{Binding Category}" TextColor="Gray" />
+                        </HorizontalStackLayout>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+            <Border Padding="10" StrokeShape="RoundRectangle 10">
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="Nowy składnik" FontAttributes="Bold" />
+                    <Entry Placeholder="Nazwa" Text="{Binding IngredientName}" />
+                    <Entry Placeholder="Ilość" Keyboard="Numeric" Text="{Binding IngredientQuantityText}" />
+                    <Picker SelectedItem="{Binding IngredientUnit}">
+                        <Picker.ItemsSource>
+                            <x:Array Type="{x:Type x:String}">
+                                <x:String>szt</x:String>
+                                <x:String>g</x:String>
+                                <x:String>kg</x:String>
+                                <x:String>ml</x:String>
+                                <x:String>l</x:String>
+                            </x:Array>
+                        </Picker.ItemsSource>
+                    </Picker>
+                    <Picker Title="Wybierz kategorię"
+                            ItemsSource="{Binding Categories}"
+                            SelectedItem="{Binding IngredientCategory}" />
+                    <Button Text="Dodaj składnik" Command="{Binding AddIngredientCommand}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="{Binding StatusMessage}" TextColor="Red" />
+            <Button Text="Zapisz przepis" Command="{Binding SaveCommand}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

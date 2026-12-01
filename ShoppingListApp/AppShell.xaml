@@ -20,6 +20,10 @@
             Title="Dodaj"
             ContentTemplate="{DataTemplate local:MainPage}"
             Route="MainPage" />
+        <ShellContent
+            Title="Przepisy"
+            ContentTemplate="{DataTemplate pages:RecipesPage}"
+            Route="RecipesPage" />
         <Tab Title="Ustawienia">
             <ShellContent Title="Kategorie"
                           ContentTemplate="{DataTemplate pages:CategoriesPage}"
@@ -27,6 +31,9 @@
             <ShellContent Title="Sklepy"
                           ContentTemplate="{DataTemplate pages:StoresPage}"
                           Route="StoresPage" />
+            <ShellContent Title="Eksport / Import"
+                          ContentTemplate="{DataTemplate pages:ExportImportPage}"
+                          Route="ExportImportPage" />
         </Tab>
     </TabBar>
 </Shell>

@@ -1,0 +1,102 @@
+using System.Collections.ObjectModel;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using ShoppingListApp.Models;
+using ShoppingListApp.Services;
+
+namespace ShoppingListApp.ViewModels;
+
+public partial class NewRecipeViewModel : ObservableObject
+{
+    private readonly RecipeService _recipes;
+    private readonly ProductService _products;
+    private readonly CategoryService _categories;
+
+    public ObservableCollection<ProductModel> Ingredients { get; } = new();
+    public ObservableCollection<string> Categories { get; } = new();
+
+    [ObservableProperty] private string name = string.Empty;
+    [ObservableProperty] private string description = string.Empty;
+    [ObservableProperty] private string ingredientName = string.Empty;
+    [ObservableProperty] private string ingredientQuantityText = string.Empty;
+    [ObservableProperty] private string ingredientUnit = "szt";
+    [ObservableProperty] private string ingredientCategory = string.Empty;
+    [ObservableProperty] private string statusMessage = string.Empty;
+
+    public NewRecipeViewModel(RecipeService recipes, ProductService products, CategoryService categories)
+    {
+        _recipes = recipes;
+        _products = products;
+        _categories = categories;
+    }
+
+    public async Task LoadAsync()
+    {
+        await _recipes.LoadAsync();
+        await _categories.LoadAsync();
+        LoadCategories();
+    }
+
+    private void LoadCategories()
+    {
+        Categories.Clear();
+        foreach (string categoryName in _categories.GetNames())
+        {
+            Categories.Add(categoryName);
+        }
+    }
+
+    [RelayCommand]
+    private void AddIngredient()
+    {
+        var ingredient = new ProductModel()
+        {
+            Name = IngredientName,
+            Quantity = GetIngredientQuantity(),
+            Unit = IngredientUnit,
+            Category = IngredientCategory
+        };
+
+        StatusMessage = _products.GetStatusMessage(ingredient);
+
+        if (_products.CanAdd(ingredient))
+        {
+            Ingredients.Add(ingredient);
+            ClearIngredient();
+        }
+    }
+
+    private decimal GetIngredientQuantity()
+    {
+        decimal.TryParse(IngredientQuantityText, out decimal quantity);
+        return quantity;
+    }
+
+    private void ClearIngredient()
+    {
+        IngredientName = string.Empty;
+        IngredientQuantityText = string.Empty;
+        IngredientUnit = "szt";
+        StatusMessage = string.Empty;
+    }
+
+    [RelayCommand]
+    private async Task Save()
+    {
+        var newRecipe = new RecipeModel()
+        {
+            Name = Name,
+            Description = Description,
+            Ingredients = Ingredients.ToList()
+        };
+
+        StatusMessage = _recipes.GetStatusMessage(newRecipe);
+
+        if (_recipes.CanAdd(newRecipe))
+        {
+            _recipes.Add(newRecipe);
+            await _recipes.SaveAsync();
+            await Shell.Current.GoToAsync("..");
+        }
+    }
+}

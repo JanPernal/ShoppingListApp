@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModels="clr-namespace:ShoppingListApp.ViewModels"
+             xmlns:models="clr-namespace:ShoppingListApp.Models"
+             x:Class="ShoppingListApp.Pages.RecipesPage"
+             x:DataType="viewModels:RecipesViewModel">
+    <Grid RowDefinitions="Auto,Auto,*" Padding="10">
+        <Button Grid.Row="0" Text="Nowy przepis" Command="{Binding OpenNewRecipeCommand}" />
+        <Label Grid.Row="1" Text="{Binding StatusMessage}" TextColor="Green" Margin="0,5" />
+
+        <CollectionView Grid.Row="2" ItemsSource="{Binding Recipes}">
+            <CollectionView.EmptyView>
+                <Label Text="Brak przepisów" HorizontalOptions="Center" Margin="20" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:RecipeModel">
+                    <Border Padding="12" Margin="0,5" StrokeShape="RoundRectangle 10">
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="{Binding Name}" FontSize="18" FontAttributes="Bold" />
+                            <Label Text="{Binding Description}" FontSize="13" TextColor="Gray" />
+
+                            <Label Text="Składniki:" FontAttributes="Bold" Margin="0,5,0,0" />
+                            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Ingredients}">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate x:DataType="models:ProductModel">
+                                        <HorizontalStackLayout Spacing="5">
+                                            <Label Text="•" />
+                                            <Label Text="{Binding Name}" />
+                                            <Label Text="{Binding Quantity}" TextColor="Gray" />
+                                            <Label Text="{Binding Unit}" TextColor="Gray" />
+                                        </HorizontalStackLayout>
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </VerticalStackLayout>
+
+                            <Button Text="Dodaj składniki do listy" Margin="0,5,0,0"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type viewModels:RecipesViewModel}}, Path=AddToListCommand, x:DataType=viewModels:RecipesViewModel}"
+                                    CommandParameter="{Binding .}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

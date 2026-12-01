@@ -1,0 +1,70 @@
+using System.Collections.ObjectModel;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using ShoppingListApp.Models;
+using ShoppingListApp.Pages;
+using ShoppingListApp.Services;
+
+namespace ShoppingListApp.ViewModels;
+
+public partial class RecipesViewModel : ObservableObject
+{
+    private readonly RecipeService _recipes;
+    private readonly ProductService _products;
+
+    public ObservableCollection<RecipeModel> Recipes { get; } = new();
+
+    [ObservableProperty] private string statusMessage = string.Empty;
+
+    public RecipesViewModel(RecipeService recipes, ProductService products)
+    {
+        _recipes = recipes;
+        _products = products;
+    }
+
+    public async Task LoadAsync()
+    {
+        await _recipes.LoadAsync();
+        await _products.LoadAsync();
+        StatusMessage = string.Empty;
+        LoadRecipes();
+    }
+
+    private void LoadRecipes()
+    {
+        Recipes.Clear();
+        foreach (RecipeModel recipe in _recipes.Recipes)
+        {
+            Recipes.Add(recipe);
+        }
+    }
+
+    [RelayCommand]
+    private async Task AddToList(RecipeModel recipe)
+    {
+        foreach (ProductModel ingredient in recipe.Ingredients)
+        {
+            _products.Add(CopyIngredient(ingredient));
+        }
+        await _products.SaveAsync();
+        StatusMessage = "Dodano składniki z przepisu: " + recipe.Name;
+    }
+
+    private ProductModel CopyIngredient(ProductModel ingredient)
+    {
+        return new ProductModel
+        {
+            Name = ingredient.Name,
+            Quantity = ingredient.Quantity,
+            Unit = ingredient.Unit,
+            Category = ingredient.Category,
+            IsBought = false
+        };
+    }
+
+    [RelayCommand]
+    private async Task OpenNewRecipe()
+    {
+        await Shell.Current.GoToAsync(nameof(NewRecipePage));
+    }
+}

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModels="clr-namespace:ShoppingListApp.ViewModels"
+             x:Class="ShoppingListApp.Pages.ExportImportPage"
+             x:DataType="viewModels:ExportImportViewModel">
+    <VerticalStackLayout Padding="30,20" Spacing="15">
+        <Label Text="Zapisz listę zakupów do pliku, aby udostępnić ją innej osobie." />
+        <Button Text="Eksportuj listę" Command="{Binding ExportCommand}" />
+
+        <Label Text="Wczytaj listę z pliku. Produkty zostaną dodane do obecnej listy." Margin="0,20,0,0" />
+        <Button Text="Importuj listę" Command="{Binding ImportCommand}" />
+
+        <Label Text="{Binding StatusMessage}" TextColor="Green" />
+    </VerticalStackLayout>
+</ContentPage>

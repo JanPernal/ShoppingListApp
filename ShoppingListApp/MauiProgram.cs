@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.Logging;
+﻿using CommunityToolkit.Maui;
+using Microsoft.Extensions.Logging;
 using ShoppingListApp.Pages;
 using ShoppingListApp.Services;
 using ShoppingListApp.ViewModels;
@@ -12,6 +13,7 @@ public static class MauiProgram
         var builder = MauiApp.CreateBuilder();
         builder
             .UseMauiApp<App>()
+            .UseMauiCommunityToolkit()
             .ConfigureFonts(fonts =>
             {
                 fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
@@ -25,6 +27,7 @@ public static class MauiProgram
         builder.Services.AddSingleton<ProductService>();
         builder.Services.AddSingleton<CategoryService>();
         builder.Services.AddSingleton<StoreService>();
+        builder.Services.AddSingleton<RecipeService>();
         builder.Services.AddTransient<MainPage>();
         builder.Services.AddTransient<ProductsListPage>();
         builder.Services.AddTransient<ProductsListViewModel>();
@@ -35,6 +38,12 @@ public static class MauiProgram
         builder.Services.AddTransient<StoresPage>();
         builder.Services.AddTransient<ShopPage>();
         builder.Services.AddTransient<ShopViewModel>();
+        builder.Services.AddTransient<RecipesPage>();
+        builder.Services.AddTransient<RecipesViewModel>();
+        builder.Services.AddTransient<NewRecipePage>();
+        builder.Services.AddTransient<NewRecipeViewModel>();
+        builder.Services.AddTransient<ExportImportPage>();
+        builder.Services.AddTransient<ExportImportViewModel>();
         return builder.Build();
     }
 }
