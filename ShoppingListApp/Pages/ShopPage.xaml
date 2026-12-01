@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModels="clr-namespace:ShoppingListApp.ViewModels"
+             x:Class="ShoppingListApp.Pages.ShopPage"
+             x:DataType="viewModels:ShopViewModel">
+    <Grid RowDefinitions="Auto,*" Padding="10">
+
+        <Grid Grid.Row="0" ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto"
+              ColumnSpacing="10" Padding="10,0">
+            <Label Grid.Row="0" Grid.Column="0" Text="Sklep:" VerticalOptions="Center" />
+            <Picker Grid.Row="0" Grid.Column="1"
+                    ItemsSource="{Binding Stores}"
+                    SelectedItem="{Binding SelectedStore}" />
+
+            <Label Grid.Row="1" Grid.Column="0" Text="Sortuj:" VerticalOptions="Center" />
+            <Picker Grid.Row="1" Grid.Column="1"
+                    ItemsSource="{Binding SortOptions}"
+                    SelectedItem="{Binding SelectedSort}" />
+        </Grid>
+
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Products}">
+            <CollectionView.EmptyView>
+                <Label Text="Wszystko kupione" HorizontalOptions="Center" Margin="20" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="viewModels:ProductViewModel">
+                    <Border Padding="10" Margin="0,5" StrokeShape="RoundRectangle 10">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                            <CheckBox Grid.Column="0"
+                                      IsChecked="{Binding IsBought}"
+                                      VerticalOptions="Center" />
+
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                <Label Text="{Binding Name}" FontSize="16" FontAttributes="Bold" />
+                                <HorizontalStackLayout Spacing="5">
+                                    <Label Text="{Binding Category}" FontSize="12" TextColor="Gray" />
+                                    <Label Text="·" FontSize="12" TextColor="Gray" />
+                                    <Label Text="{Binding Store}" FontSize="12" TextColor="Gray" />
+                                </HorizontalStackLayout>
+                                <Label Text="opcjonalny"
+                                       FontSize="12"
+                                       FontAttributes="Italic"
+                                       TextColor="Orange"
+                                       IsVisible="{Binding IsOptional}" />
+                            </VerticalStackLayout>
+
+                            <HorizontalStackLayout Grid.Column="2" Spacing="5" VerticalOptions="Center">
+                                <Label Text="{Binding Quantity}" FontSize="16" />
+                                <Label Text="{Binding Unit}" FontSize="16" />
+                            </HorizontalStackLayout>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

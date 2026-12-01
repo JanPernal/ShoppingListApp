@@ -13,6 +13,10 @@
             ContentTemplate="{DataTemplate pages:ProductsListPage}"
             Route="ProductsListPage" />
         <ShellContent
+            Title="Sklep"
+            ContentTemplate="{DataTemplate pages:ShopPage}"
+            Route="ShopPage" />
+        <ShellContent
             Title="Dodaj"
             ContentTemplate="{DataTemplate local:MainPage}"
             Route="MainPage" />

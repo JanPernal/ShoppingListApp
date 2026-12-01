@@ -74,6 +74,7 @@ public partial class MainViewModel : ObservableObject
         await _stores.LoadAsync();
         LoadCategories();
         LoadStores();
+        Store = "Dowolny";
     }
 
     private void LoadCategories()

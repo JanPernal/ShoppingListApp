@@ -33,6 +33,8 @@ public static class MauiProgram
         builder.Services.AddTransient<CategoriesViewModel>();
         builder.Services.AddTransient<StoresViewModel>();
         builder.Services.AddTransient<StoresPage>();
+        builder.Services.AddTransient<ShopPage>();
+        builder.Services.AddTransient<ShopViewModel>();
         return builder.Build();
     }
 }
