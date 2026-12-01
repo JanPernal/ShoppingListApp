@@ -5,20 +5,20 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="clr-namespace:ShoppingListApp"
     xmlns:pages="clr-namespace:ShoppingListApp.Pages"
-    Title="Shopping List">
+    Title="Lista zakupów">
 
     <TabBar>
         <ShellContent
-            Title="Home"
+            Title="Lista"
+            ContentTemplate="{DataTemplate pages:ProductsListPage}"
+            Route="ProductsListPage" />
+        <ShellContent
+            Title="Dodaj"
             ContentTemplate="{DataTemplate local:MainPage}"
             Route="MainPage" />
         <ShellContent
-            Title="List"
-            ContentTemplate="{DataTemplate pages:ProductsListPage}"
-            Route="ProductsListPage" />
+            Title="Kategorie"
+            ContentTemplate="{DataTemplate pages:CategoriesPage}"
+            Route="CategoriesPage" />
     </TabBar>
-
-
-
-
 </Shell>

@@ -6,13 +6,13 @@
              xmlns:views="clr-namespace:ShoppingListApp.Views"
              x:Class="ShoppingListApp.Pages.ProductsListPage"
              x:DataType="viewModels:ProductsListViewModel">
-    <CollectionView ItemsSource="{Binding Products}">
+    <CollectionView ItemsSource="{Binding Categories}">
         <CollectionView.EmptyView>
             <Label Text="Brak produktów" HorizontalOptions="Center" Margin="20" />
         </CollectionView.EmptyView>
         <CollectionView.ItemTemplate>
-            <DataTemplate x:DataType="viewModels:ProductViewModel">
-                <views:ProductCard />
+            <DataTemplate x:DataType="viewModels:CategoryViewModel">
+                <views:CategoryCard />
             </DataTemplate>
         </CollectionView.ItemTemplate>
     </CollectionView>

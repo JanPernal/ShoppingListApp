@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModels="clr-namespace:ShoppingListApp.ViewModels"
+             x:Class="ShoppingListApp.Pages.CategoriesPage"
+             x:DataType="viewModels:CategoriesViewModel">
+    <Grid RowDefinitions="Auto,*" Padding="30,10">
+        <VerticalStackLayout Grid.Row="0" Spacing="10">
+            <Label Text="Nowa kategoria" />
+            <Entry Placeholder="np. Elektronika" Text="{Binding Name}" />
+            <Button Text="Dodaj kategorię" Command="{Binding AddCommand}" />
+            <Label Text="{Binding StatusMessage}" TextColor="Red" />
+        </VerticalStackLayout>
+
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Categories}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="x:String">
+                    <Border Padding="12" Margin="0,5" StrokeShape="RoundRectangle 10">
+                        <Label Text="{Binding .}" FontSize="16" />
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

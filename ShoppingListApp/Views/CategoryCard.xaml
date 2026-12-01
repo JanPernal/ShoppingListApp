@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModels="clr-namespace:ShoppingListApp.ViewModels"
+             xmlns:views="clr-namespace:ShoppingListApp.Views"
+             x:Class="ShoppingListApp.Views.CategoryCard"
+             x:DataType="viewModels:CategoryViewModel">
+    <VerticalStackLayout Margin="0,5">
+        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10" Padding="15,10"
+              BackgroundColor="{AppThemeBinding Light=#E8E8E8, Dark=#333333}">
+            <Grid.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding ToggleCommand}" />
+            </Grid.GestureRecognizers>
+
+            <Label Grid.Column="0" Text="{Binding Name}"
+                   FontSize="18" FontAttributes="Bold" VerticalOptions="Center" />
+
+            <Label Grid.Column="1" Text="{Binding Products.Count}"
+                   TextColor="Gray" VerticalOptions="Center" />
+
+            <Label Grid.Column="2" VerticalOptions="Center">
+                <Label.Triggers>
+                    <DataTrigger TargetType="Label" Binding="{Binding IsExpanded}" Value="True">
+                        <Setter Property="Text" Value="▼" />
+                    </DataTrigger>
+                    <DataTrigger TargetType="Label" Binding="{Binding IsExpanded}" Value="False">
+                        <Setter Property="Text" Value="▶" />
+                    </DataTrigger>
+                </Label.Triggers>
+            </Label>
+        </Grid>
+
+        <VerticalStackLayout IsVisible="{Binding IsExpanded}"
+                             BindableLayout.ItemsSource="{Binding Products}">
+            <BindableLayout.ItemTemplate>
+                <DataTemplate x:DataType="viewModels:ProductViewModel">
+                    <views:ProductCard />
+                </DataTemplate>
+            </BindableLayout.ItemTemplate>
+        </VerticalStackLayout>
+    </VerticalStackLayout>
+</ContentView>

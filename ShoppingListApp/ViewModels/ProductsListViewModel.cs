@@ -9,18 +9,36 @@ namespace ShoppingListApp.ViewModels;
 public partial class ProductsListViewModel : ObservableObject
 {
     private readonly ProductService _products;
+    private readonly CategoryService _categories;
 
-    public ObservableCollection<ProductViewModel> Products { get; } = new();
+    public ObservableCollection<CategoryViewModel> Categories { get; } = new();
 
-    public ProductsListViewModel(ProductService products)
+    public ProductsListViewModel(ProductService products, CategoryService categories)
     {
         _products = products;
+        _categories = categories;
     }
 
     public async Task LoadAsync()
     {
         await _products.LoadAsync();
-        Products.Clear();
+        await _categories.LoadAsync();
+        Categories.Clear();
+        AddCategories();
+        AddProducts();
+        RemoveEmptyCategories();
+    }
+
+    private void AddCategories()
+    {
+        foreach (string categoryName in _categories.GetNames())
+        {
+            Categories.Add(new CategoryViewModel(categoryName));
+        }
+    }
+
+    private void AddProducts()
+    {
         foreach (ProductModel model in _products.Products.OrderBy(p => p.IsBought))
         {
             AddProduct(model);
@@ -31,8 +49,29 @@ public partial class ProductsListViewModel : ObservableObject
     {
         var product = new ProductViewModel(model);
         product.Changed += SaveProducts;
-        product.BoughtChanged += MoveProduct;
-        Products.Add(product);
+        GetCategory(product.Category).AddProduct(product);
+    }
+
+    private CategoryViewModel GetCategory(string name)
+    {
+        CategoryViewModel? category = Categories.FirstOrDefault(c => c.Name == name);
+        if (category == null)
+        {
+            category = new CategoryViewModel(name);
+            Categories.Add(category);
+        }
+        return category;
+    }
+
+    private void RemoveEmptyCategories()
+    {
+        foreach (CategoryViewModel category in Categories.ToList())
+        {
+            if (category.Products.Count == 0)
+            {
+                Categories.Remove(category);
+            }
+        }
     }
 
     private async void SaveProducts(ProductViewModel product)
@@ -40,24 +79,11 @@ public partial class ProductsListViewModel : ObservableObject
         await _products.SaveAsync();
     }
 
-    private void MoveProduct(ProductViewModel product)
-    {
-        int oldIndex = Products.IndexOf(product);
-        if (product.IsBought)
-        {
-            Products.Move(oldIndex, Products.Count - 1);
-        }
-        else
-        {
-            Products.Move(oldIndex, 0);
-        }
-    }
-
     [RelayCommand]
     private async Task Delete(ProductViewModel product)
     {
         _products.Remove(product.GetModel());
-        Products.Remove(product);
+        GetCategory(product.Category).RemoveProduct(product);
         await _products.SaveAsync();
     }
 }

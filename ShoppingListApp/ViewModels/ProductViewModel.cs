@@ -13,6 +13,7 @@ public partial class ProductViewModel : ObservableObject
 
     [ObservableProperty] private string name = string.Empty;
     [ObservableProperty] private string unit = string.Empty;
+    [ObservableProperty] private string category = string.Empty;
     [ObservableProperty] private bool isBought;
 
     [ObservableProperty][NotifyCanExecuteChangedFor(nameof(DecrementCommand))]
@@ -23,6 +24,7 @@ public partial class ProductViewModel : ObservableObject
         _product = product;
         Name = product.Name;
         Unit = product.Unit;
+        Category = product.Category;
         Quantity = product.Quantity;
         IsBought = product.IsBought;
     }

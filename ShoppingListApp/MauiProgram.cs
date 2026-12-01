@@ -23,10 +23,13 @@ public static class MauiProgram
 #endif
         builder.Services.AddSingleton<StorageService>();
         builder.Services.AddSingleton<ProductService>();
+        builder.Services.AddSingleton<CategoryService>();
         builder.Services.AddTransient<MainPage>();
         builder.Services.AddTransient<ProductsListPage>();
         builder.Services.AddTransient<ProductsListViewModel>();
         builder.Services.AddTransient<MainViewModel>();
+        builder.Services.AddTransient<CategoriesPage>();
+        builder.Services.AddTransient<CategoriesViewModel>();
         return builder.Build();
     }
 }

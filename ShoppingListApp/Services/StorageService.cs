@@ -6,6 +6,7 @@ namespace ShoppingListApp.Services;
 public class StorageService
 {
     private readonly string _productsPath = Path.Combine(FileSystem.AppDataDirectory, "products.json");
+    private readonly string _categoriesPath = Path.Combine(FileSystem.AppDataDirectory, "categories.json");
 
     public async Task SaveProductsAsync(List<ProductModel> products)
     {
@@ -30,5 +31,29 @@ public class StorageService
             return new List<ProductModel>();
         }
 
+    }
+
+    public async Task SaveCategoriesAsync(List<CategoryModel> categories)
+    {
+        string json = JsonSerializer.Serialize(categories);
+        await File.WriteAllTextAsync(_categoriesPath, json);
+    }
+
+    public async Task<List<CategoryModel>> LoadCategoriesAsync()
+    {
+        if (!File.Exists(_categoriesPath))
+        {
+            return new List<CategoryModel>();
+        }
+
+        try
+        {
+            string json = await File.ReadAllTextAsync(_categoriesPath);
+            return JsonSerializer.Deserialize<List<CategoryModel>>(json) ?? new List<CategoryModel>();
+        }
+        catch (JsonException)
+        {
+            return new List<CategoryModel>();
+        }
     }
 }

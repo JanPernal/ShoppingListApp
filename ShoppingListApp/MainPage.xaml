@@ -29,6 +29,11 @@
                 </Picker.ItemsSource>
             </Picker>
 
+            <Label Text="Kategoria" />
+            <Picker Title="Wybierz kategorię"
+                    ItemsSource="{Binding Categories}"
+                    SelectedItem="{Binding Category}" />
+
             <Button Text="Dodaj" Command="{Binding AddCommand}"/>
 
             <Label Text="{Binding StatusMessage}" TextColor="Red"/>

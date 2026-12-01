@@ -1,4 +1,3 @@
-using Java.Util;
 using ShoppingListApp.Models;
 
 namespace ShoppingListApp.Services;
@@ -38,7 +37,11 @@ public class ProductService
         }
         if (product.Quantity <= 0)
         {
-            statusMsg += "Ilość musi być większa niż 0";
+            statusMsg += "Ilość musi być większa niż 0.\n";
+        }
+        if (string.IsNullOrWhiteSpace(product.Category))
+        {
+            statusMsg += "Musisz wybrać kategorię.";
         }
 
         return statusMsg;
