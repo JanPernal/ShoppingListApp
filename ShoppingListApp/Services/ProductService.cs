@@ -6,16 +6,27 @@ public class ProductService
 {
     private readonly StorageService _storageService;
     private readonly AppDataModel _data;
+    private readonly CategoryService _categories;
+    private readonly StoreService _stores;
 
-    public ProductService(StorageService storageService, AppDataModel data)
+    public ProductService(StorageService storageService, AppDataModel data, CategoryService categories, StoreService stores)
     {
         _storageService = storageService;
         _data = data;
+        _categories = categories;
+        _stores = stores;
     }
 
     public void Add(ProductModel product)
     {
-       _data.Products.Add(product);
+        Link(product);
+        _data.Products.Add(product);
+    }
+
+    private void Link(ProductModel product)
+    {
+        product.Category = _categories.GetOrCreate(product.CategoryName);
+        product.Store = _stores.GetOrCreate(product.StoreName);
     }
 
     public void Remove(ProductModel product)
@@ -54,8 +65,14 @@ public class ProductService
             return;
         }
 
+        await _categories.LoadAsync();
+        await _stores.LoadAsync();
+
         List<ProductModel> loaded = await _storageService.LoadProductsAsync();
-        _data.Products.AddRange(loaded);
+        foreach (ProductModel product in loaded)
+        {
+            Add(product);
+        }
         _data.IsProductsLoaded = true;
     }
 

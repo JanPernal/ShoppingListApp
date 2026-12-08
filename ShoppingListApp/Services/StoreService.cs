@@ -77,4 +77,15 @@ public class StoreService
     {
         await _storageService.SaveStoresAsync(_data.Stores);
     }
+
+    public StoreModel GetOrCreate(string name)
+    {
+        StoreModel? store = _data.Stores.FirstOrDefault(s => s.Name.ToLower() == name.ToLower());
+        if (store == null)
+        {
+            store = new StoreModel { Name = name };
+            Add(store);
+        }
+        return store;
+    }
 }

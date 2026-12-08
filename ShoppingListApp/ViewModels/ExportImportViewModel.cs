@@ -10,14 +10,18 @@ public partial class ExportImportViewModel : ObservableObject
     private readonly ProductService _products;
     private readonly StorageService _storageService;
     private readonly AppDataModel _data;
+    private readonly CategoryService _categories;
+    private readonly StoreService _stores;
 
     [ObservableProperty] private string statusMessage = string.Empty;
 
-    public ExportImportViewModel(ProductService products, StorageService storageService, AppDataModel data)
+    public ExportImportViewModel(ProductService products, StorageService storageService, AppDataModel data, CategoryService categories, StoreService stores)
     {
         _products = products;
         _storageService = storageService;
         _data = data;
+        _categories = categories;
+        _stores = stores;
     }
 
     public async Task LoadAsync()
@@ -49,6 +53,8 @@ public partial class ExportImportViewModel : ObservableObject
             _products.Add(product);
         }
         await _products.SaveAsync();
+        await _categories.SaveAsync();
+        await _stores.SaveAsync();
         StatusMessage = "Zaimportowano produkty: " + imported.Count;
     }
 }

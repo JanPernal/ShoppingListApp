@@ -77,4 +77,15 @@ public class CategoryService
     {
         await _storageService.SaveCategoriesAsync(_data.Categories);
     }
+
+    public CategoryModel GetOrCreate(string name)
+    {
+        CategoryModel? category = _data.Categories.FirstOrDefault(c => c.Name.ToLower() == name.ToLower());
+        if (category == null)
+        {
+            category = new CategoryModel { Name = name };
+            Add(category);
+        }
+        return category;
+    }
 }
