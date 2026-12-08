@@ -26,8 +26,8 @@ public partial class ProductViewModel : ObservableObject
         _product = product;
         Name = product.Name;
         Unit = product.Unit;
-        Category = product.Category;
-        Store =  product.Store;
+        Category = product.CategoryName;
+        Store =  product.StoreName;
         Quantity = product.Quantity;
         IsBought = product.IsBought;
         IsOptional = product.IsOptional;

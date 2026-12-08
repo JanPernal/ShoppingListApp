@@ -42,8 +42,8 @@ public partial class MainViewModel : ObservableObject
             IsBought = false,
             IsOptional = IsOptional,
             Unit = Unit,
-            Category = Category,
-            Store = Store
+            CategoryName = Category,
+            StoreName = Store
         };
 
         StatusMessage = _products.GetStatusMessage(newProduct);

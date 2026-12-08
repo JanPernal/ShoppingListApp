@@ -60,7 +60,7 @@ public partial class RecipesViewModel : ObservableObject
             Name = ingredient.Name,
             Quantity = ingredient.Quantity,
             Unit = ingredient.Unit,
-            Category = ingredient.Category,
+            CategoryName = ingredient.CategoryName,
             IsBought = false
         };
     }

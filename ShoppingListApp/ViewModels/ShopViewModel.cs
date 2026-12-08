@@ -78,7 +78,7 @@ public partial class ShopViewModel : ObservableObject
             }
             default:
             {
-                return visible.OrderBy(p => p.Category).ThenBy(p => p.Name).ToList();
+                return visible.OrderBy(p => p.CategoryName).ThenBy(p => p.Name).ToList();
             }
         }
     }
@@ -91,8 +91,8 @@ public partial class ShopViewModel : ObservableObject
     private bool MatchesStore(ProductModel product)
     {
         return SelectedStore == "Wszystkie"
-               || product.Store == SelectedStore
-               || product.Store == "Dowolny";
+               || product.StoreName == SelectedStore
+               || product.StoreName == "Dowolny";
     }
 
     private void AddProduct(ProductModel model)

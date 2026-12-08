@@ -39,7 +39,7 @@ public class ProductService
         {
             statusMsg += "Ilość musi być większa niż 0.\n";
         }
-        if (string.IsNullOrWhiteSpace(product.Category))
+        if (string.IsNullOrWhiteSpace(product.CategoryName))
         {
             statusMsg += "Musisz wybrać kategorię.";
         }

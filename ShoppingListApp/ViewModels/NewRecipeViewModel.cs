@@ -56,7 +56,7 @@ public partial class NewRecipeViewModel : ObservableObject
             Name = IngredientName,
             Quantity = GetIngredientQuantity(),
             Unit = IngredientUnit,
-            Category = IngredientCategory
+            CategoryName = IngredientCategory
         };
 
         StatusMessage = _products.GetStatusMessage(ingredient);

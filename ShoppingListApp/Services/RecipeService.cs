@@ -85,7 +85,7 @@ public class RecipeService
             Name = name,
             Quantity = quantity,
             Unit = unit,
-            Category = category
+            CategoryName = category
         };
     }
 
