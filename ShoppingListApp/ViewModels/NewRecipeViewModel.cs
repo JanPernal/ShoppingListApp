@@ -11,6 +11,7 @@ public partial class NewRecipeViewModel : ObservableObject
     private readonly RecipeService _recipes;
     private readonly ProductService _products;
     private readonly CategoryService _categories;
+    private readonly NavigationService _navigation;
 
     public ObservableCollection<ProductModel> Ingredients { get; } = new();
     public ObservableCollection<string> Categories { get; } = new();
@@ -23,11 +24,12 @@ public partial class NewRecipeViewModel : ObservableObject
     [ObservableProperty] private string ingredientCategory = string.Empty;
     [ObservableProperty] private string statusMessage = string.Empty;
 
-    public NewRecipeViewModel(RecipeService recipes, ProductService products, CategoryService categories)
+    public NewRecipeViewModel(RecipeService recipes, ProductService products, CategoryService categories, NavigationService navigation)
     {
         _recipes = recipes;
         _products = products;
         _categories = categories;
+        _navigation = navigation;
     }
 
     public async Task LoadAsync()
@@ -96,7 +98,7 @@ public partial class NewRecipeViewModel : ObservableObject
         {
             _recipes.Add(newRecipe);
             await _recipes.SaveAsync();
-            await Shell.Current.GoToAsync("..");
+            await _navigation.GoBackAsync();
         }
     }
 }

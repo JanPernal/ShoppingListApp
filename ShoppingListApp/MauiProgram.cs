@@ -34,6 +34,7 @@ public static class MauiProgram
         builder.Services.AddSingleton<CategoryService>();
         builder.Services.AddSingleton<StoreService>();
         builder.Services.AddSingleton<RecipeService>();
+        builder.Services.AddSingleton<NavigationService>();
 
         builder.Services.AddTransient<MainPage>();
         builder.Services.AddTransient<ProductsListPage>();

@@ -4,7 +4,6 @@ namespace ShoppingListApp.Services;
 
 public class StoreService
 {
-
     private readonly StorageService _storageService;
     private readonly AppDataModel _data;
 

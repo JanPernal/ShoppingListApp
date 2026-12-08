@@ -2,7 +2,6 @@ using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using ShoppingListApp.Models;
-using ShoppingListApp.Pages;
 using ShoppingListApp.Services;
 
 namespace ShoppingListApp.ViewModels;
@@ -11,16 +10,18 @@ public partial class RecipesViewModel : ObservableObject
 {
     private readonly RecipeService _recipes;
     private readonly ProductService _products;
+    private readonly NavigationService _navigation;
     private readonly AppDataModel _data;
 
     public ObservableCollection<RecipeModel> Recipes { get; } = new();
 
     [ObservableProperty] private string statusMessage = string.Empty;
 
-    public RecipesViewModel(RecipeService recipes, ProductService products, AppDataModel data)
+    public RecipesViewModel(RecipeService recipes, ProductService products, NavigationService navigation, AppDataModel data)
     {
         _recipes = recipes;
         _products = products;
+        _navigation = navigation;
         _data = data;
     }
 
@@ -67,6 +68,6 @@ public partial class RecipesViewModel : ObservableObject
     [RelayCommand]
     private async Task OpenNewRecipe()
     {
-        await Shell.Current.GoToAsync(nameof(NewRecipePage));
+        await _navigation.GoToNewRecipeAsync();
     }
 }
