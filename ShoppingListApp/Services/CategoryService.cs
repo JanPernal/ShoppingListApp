@@ -4,23 +4,23 @@ namespace ShoppingListApp.Services;
 
 public class CategoryService
 {
-    public List<CategoryModel> Categories { get; } = new();
     private readonly StorageService _storageService;
-    private bool _isLoaded;
+    private readonly AppDataModel _data;
 
-    public CategoryService(StorageService storageService)
+    public CategoryService(StorageService storageService, AppDataModel data)
     {
         _storageService = storageService;
+        _data = data;
     }
 
     public void Add(CategoryModel category)
     {
-        Categories.Add(category);
+        _data.Categories.Add(category);
     }
 
     public List<string> GetNames()
     {
-        return Categories.Select(c => c.Name).ToList();
+        return _data.Categories.Select(c => c.Name).ToList();
     }
 
     public bool CanAdd(CategoryModel category)
@@ -45,23 +45,23 @@ public class CategoryService
 
     private bool Exists(string name)
     {
-        return Categories.Any(c => c.Name.ToLower() == name.ToLower());
+        return _data.Categories.Any(c => c.Name.ToLower() == name.ToLower());
     }
 
     public async Task LoadAsync()
     {
-        if (_isLoaded)
+        if (_data.IsCategoriesLoaded)
         {
             return;
         }
 
         List<CategoryModel> loaded = await _storageService.LoadCategoriesAsync();
-        Categories.AddRange(loaded);
-        if (Categories.Count == 0)
+        _data.Categories.AddRange(loaded);
+        if (_data.Categories.Count == 0)
         {
             AddDefaultCategories();
         }
-        _isLoaded = true;
+        _data.IsCategoriesLoaded = true;
     }
 
     private void AddDefaultCategories()
@@ -75,6 +75,6 @@ public class CategoryService
 
     public async Task SaveAsync()
     {
-        await _storageService.SaveCategoriesAsync(Categories);
+        await _storageService.SaveCategoriesAsync(_data.Categories);
     }
 }

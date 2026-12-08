@@ -4,18 +4,18 @@ namespace ShoppingListApp.Services;
 
 public class RecipeService
 {
-    public List<RecipeModel> Recipes { get; } = new();
     private readonly StorageService _storageService;
-    private bool _isLoaded;
+    private readonly AppDataModel _data;
 
-    public RecipeService(StorageService storageService)
+    public RecipeService(StorageService storageService, AppDataModel data)
     {
         _storageService = storageService;
+        _data = data;
     }
 
     public void Add(RecipeModel recipe)
     {
-        Recipes.Add(recipe);
+        _data.Recipes.Add(recipe);
     }
 
     public bool CanAdd(RecipeModel recipe)
@@ -40,18 +40,18 @@ public class RecipeService
 
     public async Task LoadAsync()
     {
-        if (_isLoaded)
+        if (_data.IsRecipesLoaded)
         {
             return;
         }
 
         List<RecipeModel> loaded = await _storageService.LoadRecipesAsync();
-        Recipes.AddRange(loaded);
-        if (Recipes.Count == 0)
+        _data.Recipes.AddRange(loaded);
+        if (_data.Recipes.Count == 0)
         {
             AddDefaultRecipes();
         }
-        _isLoaded = true;
+        _data.IsRecipesLoaded = true;
     }
 
     private void AddDefaultRecipes()
@@ -91,6 +91,6 @@ public class RecipeService
 
     public async Task SaveAsync()
     {
-        await _storageService.SaveRecipesAsync(Recipes);
+        await _storageService.SaveRecipesAsync(_data.Recipes);
     }
 }

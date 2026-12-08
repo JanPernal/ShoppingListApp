@@ -11,15 +11,17 @@ public partial class RecipesViewModel : ObservableObject
 {
     private readonly RecipeService _recipes;
     private readonly ProductService _products;
+    private readonly AppDataModel _data;
 
     public ObservableCollection<RecipeModel> Recipes { get; } = new();
 
     [ObservableProperty] private string statusMessage = string.Empty;
 
-    public RecipesViewModel(RecipeService recipes, ProductService products)
+    public RecipesViewModel(RecipeService recipes, ProductService products, AppDataModel data)
     {
         _recipes = recipes;
         _products = products;
+        _data = data;
     }
 
     public async Task LoadAsync()
@@ -33,7 +35,7 @@ public partial class RecipesViewModel : ObservableObject
     private void LoadRecipes()
     {
         Recipes.Clear();
-        foreach (RecipeModel recipe in _recipes.Recipes)
+        foreach (RecipeModel recipe in _data.Recipes)
         {
             Recipes.Add(recipe);
         }

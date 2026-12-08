@@ -4,23 +4,24 @@ namespace ShoppingListApp.Services;
 
 public class StoreService
 {
-    public List<StoreModel> Stores { get; } = new();
-    private readonly StorageService _storageService;
-    private bool _isLoaded;
 
-    public StoreService(StorageService storageService)
+    private readonly StorageService _storageService;
+    private readonly AppDataModel _data;
+
+    public StoreService(StorageService storageService, AppDataModel data)
     {
         _storageService = storageService;
+        _data = data;
     }
 
     public void Add(StoreModel store)
     {
-        Stores.Add(store);
+        _data.Stores.Add(store);
     }
 
     public List<string> GetNames()
     {
-        return Stores.Select(s => s.Name).ToList();
+        return _data.Stores.Select(s => s.Name).ToList();
     }
 
     public bool CanAdd(StoreModel store)
@@ -45,23 +46,23 @@ public class StoreService
 
     private bool Exists(string name)
     {
-        return Stores.Any(s => s.Name.ToLower() == name.ToLower());
+        return _data.Stores.Any(s => s.Name.ToLower() == name.ToLower());
     }
 
     public async Task LoadAsync()
     {
-        if (_isLoaded)
+        if (_data.IsStoresLoaded)
         {
             return;
         }
 
         List<StoreModel> loaded = await _storageService.LoadStoresAsync();
-        Stores.AddRange(loaded);
-        if (Stores.Count == 0)
+        _data.Stores.AddRange(loaded);
+        if (_data.Stores.Count == 0)
         {
             AddDefaultStores();
         }
-        _isLoaded = true;
+        _data.IsStoresLoaded = true;
     }
 
     private void AddDefaultStores()
@@ -75,6 +76,6 @@ public class StoreService
 
     public async Task SaveAsync()
     {
-        await _storageService.SaveStoresAsync(Stores);
+        await _storageService.SaveStoresAsync(_data.Stores);
     }
 }
