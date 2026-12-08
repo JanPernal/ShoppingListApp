@@ -9,12 +9,14 @@ namespace ShoppingListApp.ViewModels;
 public partial class CategoriesViewModel : ObservableObject
 {
     private readonly CategoryService _categories;
+    private readonly AppDataModel _data;
 
-    public ObservableCollection<string> Categories { get; } = new();
+    public ObservableCollection<CategoryModel> Categories { get; } = new();
 
-    public CategoriesViewModel(CategoryService categories)
+    public CategoriesViewModel(CategoryService categories,  AppDataModel data)
     {
         _categories = categories;
+        _data = data;
     }
 
     [ObservableProperty] private string name = string.Empty;
@@ -33,7 +35,7 @@ public partial class CategoriesViewModel : ObservableObject
         if (_categories.CanAdd(newCategory))
         {
             _categories.Add(newCategory);
-            Categories.Add(newCategory.Name);
+            Categories.Add(newCategory);
             await _categories.SaveAsync();
             Clear();
         }
@@ -54,9 +56,9 @@ public partial class CategoriesViewModel : ObservableObject
     private void LoadCategories()
     {
         Categories.Clear();
-        foreach (string categoryName in _categories.GetNames())
+        foreach (CategoryModel category in _data.Categories)
         {
-            Categories.Add(categoryName);
+            Categories.Add(category);
         }
     }
 }

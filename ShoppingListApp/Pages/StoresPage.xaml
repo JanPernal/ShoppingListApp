@@ -3,6 +3,7 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:viewModels="clr-namespace:ShoppingListApp.ViewModels"
+             xmlns:models="clr-namespace:ShoppingListApp.Models"
              x:Class="ShoppingListApp.Pages.StoresPage"
              x:DataType="viewModels:StoresViewModel"
              Title="Ustawienia"
@@ -25,9 +26,9 @@
         </CollectionView.Header>
 
         <CollectionView.ItemTemplate>
-            <DataTemplate x:DataType="x:String">
+            <DataTemplate x:DataType="models:StoreModel">
                 <Border Style="{StaticResource ItemCard}" Padding="24,16">
-                    <Label Text="{Binding .}" Style="{StaticResource ItemTitle}" />
+                    <Label Text="{Binding Name}" Style="{StaticResource ItemTitle}" />
                 </Border>
             </DataTemplate>
         </CollectionView.ItemTemplate>

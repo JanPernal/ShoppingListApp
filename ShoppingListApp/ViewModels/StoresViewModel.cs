@@ -9,12 +9,14 @@ namespace ShoppingListApp.ViewModels;
 public partial class StoresViewModel : ObservableObject
 {
     private readonly StoreService _stores;
+    private readonly AppDataModel _data;
 
-    public ObservableCollection<string> Stores { get; } = new();
+    public ObservableCollection<StoreModel> Stores { get; } = new();
 
-    public StoresViewModel(StoreService stores)
+    public StoresViewModel(StoreService stores,  AppDataModel data)
     {
         _stores = stores;
+        _data = data;
     }
 
     [ObservableProperty] private string name = string.Empty;
@@ -33,7 +35,7 @@ public partial class StoresViewModel : ObservableObject
         if (_stores.CanAdd(newStore))
         {
             _stores.Add(newStore);
-            Stores.Add(newStore.Name);
+            Stores.Add(newStore);
             await _stores.SaveAsync();
             Clear();
         }
@@ -54,9 +56,9 @@ public partial class StoresViewModel : ObservableObject
     private void LoadStores()
     {
         Stores.Clear();
-        foreach (string storeName in _stores.GetNames())
+        foreach (StoreModel store in _data.Stores)
         {
-            Stores.Add(storeName);
+            Stores.Add(store);
         }
     }
 }
