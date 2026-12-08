@@ -12,101 +12,68 @@ public class StorageService
     private readonly string _storesPath = Path.Combine(FileSystem.AppDataDirectory, "stores.json");
     private readonly string _recipesPath = Path.Combine(FileSystem.AppDataDirectory, "recipes.json");
 
+    private async Task SaveAsync<T>(string path, List<T> items)
+    {
+        string json = JsonSerializer.Serialize(items);
+        await File.WriteAllTextAsync(_productsPath, json);
+    }
+
+    private async Task<List<T>> LoadAsync<T>(string path)
+    {
+        if (!File.Exists(path))
+        {
+            return new List<T>();
+        }
+
+        try
+        {
+            string json = await File.ReadAllTextAsync(path);
+            return JsonSerializer.Deserialize<List<T>>(json) ?? new List<T>();
+        }
+        catch (JsonException)
+        {
+            return new List<T>();
+        }
+    }
+
     public async Task SaveProductsAsync(List<ProductModel> products)
     {
-        string json = JsonSerializer.Serialize(products);
-        await File.WriteAllTextAsync(_productsPath, json);
+        await SaveAsync(_productsPath, products);
     }
 
     public async Task<List<ProductModel>> LoadProductsAsync()
     {
-        if (!File.Exists(_productsPath))
-        {
-            return new List<ProductModel>();
-        }
-
-        try
-        {
-            string json = await File.ReadAllTextAsync(_productsPath);
-            return JsonSerializer.Deserialize<List<ProductModel>>(json) ?? new List<ProductModel>();
-        }
-        catch (JsonException)
-        {
-            return new List<ProductModel>();
-        }
-
+        return await LoadAsync<ProductModel>(_productsPath);
     }
 
     public async Task SaveCategoriesAsync(List<CategoryModel> categories)
     {
-        string json = JsonSerializer.Serialize(categories);
-        await File.WriteAllTextAsync(_categoriesPath, json);
+        await SaveAsync(_categoriesPath, categories);
     }
 
     public async Task<List<CategoryModel>> LoadCategoriesAsync()
     {
-        if (!File.Exists(_categoriesPath))
-        {
-            return new List<CategoryModel>();
-        }
-
-        try
-        {
-            string json = await File.ReadAllTextAsync(_categoriesPath);
-            return JsonSerializer.Deserialize<List<CategoryModel>>(json) ?? new List<CategoryModel>();
-        }
-        catch (JsonException)
-        {
-            return new List<CategoryModel>();
-        }
+        return await LoadAsync<CategoryModel>(_categoriesPath);
     }
 
     public async Task SaveStoresAsync(List<StoreModel> stores)
     {
-        string json = JsonSerializer.Serialize(stores);
-        await File.WriteAllTextAsync(_storesPath, json);
+        await  SaveAsync(_storesPath, stores);
     }
 
     public async Task<List<StoreModel>> LoadStoresAsync()
     {
-        if (!File.Exists(_storesPath))
-        {
-            return new List<StoreModel>();
-        }
-
-        try
-        {
-            string json = await File.ReadAllTextAsync(_storesPath);
-            return JsonSerializer.Deserialize<List<StoreModel>>(json) ?? new List<StoreModel>();
-        }
-        catch (JsonException)
-        {
-            return new List<StoreModel>();
-        }
+        return await LoadAsync<StoreModel>(_storesPath);
     }
 
     public async Task SaveRecipesAsync(List<RecipeModel> recipes)
     {
-        string json = JsonSerializer.Serialize(recipes);
-        await File.WriteAllTextAsync(_recipesPath, json);
+        await SaveAsync(_recipesPath, recipes);
     }
 
     public async Task<List<RecipeModel>> LoadRecipesAsync()
     {
-        if (!File.Exists(_recipesPath))
-        {
-            return new List<RecipeModel>();
-        }
-
-        try
-        {
-            string json = await File.ReadAllTextAsync(_recipesPath);
-            return JsonSerializer.Deserialize<List<RecipeModel>>(json) ?? new List<RecipeModel>();
-        }
-        catch (JsonException)
-        {
-            return new List<RecipeModel>();
-        }
+        return await LoadAsync<RecipeModel>(_recipesPath);
     }
 
     public async Task<bool> ExportProductsAsync(List<ProductModel> products)
@@ -124,15 +91,6 @@ public class StorageService
         {
             return new List<ProductModel>();
         }
-
-        try
-        {
-            string json = await File.ReadAllTextAsync(file.FullPath);
-            return JsonSerializer.Deserialize<List<ProductModel>>(json) ?? new List<ProductModel>();
-        }
-        catch (JsonException)
-        {
-            return new List<ProductModel>();
-        }
+        return await LoadAsync<ProductModel>(_productsPath);
     }
 }
