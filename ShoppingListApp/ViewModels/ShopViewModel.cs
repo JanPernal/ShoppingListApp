@@ -9,6 +9,7 @@ public partial class ShopViewModel : ObservableObject
 {
     private readonly ProductService _products;
     private readonly StoreService _stores;
+    private readonly AppDataModel _data;
 
     public ObservableCollection<ProductViewModel> Products { get; } = new();
     public ObservableCollection<string> Stores { get; } = new();
@@ -17,10 +18,11 @@ public partial class ShopViewModel : ObservableObject
     [ObservableProperty] private string selectedStore = "Wszystkie";
     [ObservableProperty] private string selectedSort = "Kategoria";
 
-    public ShopViewModel(ProductService products, StoreService stores)
+    public ShopViewModel(ProductService products, StoreService stores, AppDataModel data)
     {
         _products = products;
         _stores = stores;
+        _data = data;
     }
 
     public async Task LoadAsync()
@@ -63,7 +65,7 @@ public partial class ShopViewModel : ObservableObject
 
     private List<ProductModel> GetSortedProducts()
     {
-        List<ProductModel> visible = _products.Products.Where(p => IsVisible(p)).ToList();
+        List<ProductModel> visible = _data.Products.Where(p => IsVisible(p)).ToList();
         switch (SelectedSort)
         {
             case "Nazwa":

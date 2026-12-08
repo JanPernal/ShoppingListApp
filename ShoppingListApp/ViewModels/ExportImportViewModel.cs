@@ -9,13 +9,15 @@ public partial class ExportImportViewModel : ObservableObject
 {
     private readonly ProductService _products;
     private readonly StorageService _storageService;
+    private readonly AppDataModel _data;
 
     [ObservableProperty] private string statusMessage = string.Empty;
 
-    public ExportImportViewModel(ProductService products, StorageService storageService)
+    public ExportImportViewModel(ProductService products, StorageService storageService, AppDataModel data)
     {
         _products = products;
         _storageService = storageService;
+        _data = data;
     }
 
     public async Task LoadAsync()
@@ -27,7 +29,7 @@ public partial class ExportImportViewModel : ObservableObject
     [RelayCommand]
     private async Task Export()
     {
-        bool isSaved = await _storageService.ExportProductsAsync(_products.Products);
+        bool isSaved = await _storageService.ExportProductsAsync(_data.Products);
         if (isSaved)
         {
             StatusMessage = "Lista została zapisana.";

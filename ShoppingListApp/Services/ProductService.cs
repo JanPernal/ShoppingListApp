@@ -4,23 +4,23 @@ namespace ShoppingListApp.Services;
 
 public class ProductService
 {
-    public List<ProductModel> Products { get; } = new();
     private readonly StorageService _storageService;
-    private bool _isLoaded;
+    private readonly AppDataModel _data;
 
-    public ProductService(StorageService storageService)
+    public ProductService(StorageService storageService, AppDataModel data)
     {
         _storageService = storageService;
+        _data = data;
     }
 
     public void Add(ProductModel product)
     {
-       Products.Add(product);
+       _data.Products.Add(product);
     }
 
     public void Remove(ProductModel product)
     {
-        Products.Remove(product);
+        _data.Products.Remove(product);
     }
 
     public bool CanAdd(ProductModel product)
@@ -49,18 +49,18 @@ public class ProductService
 
     public async Task LoadAsync()
     {
-        if (_isLoaded)
+        if (_data.IsProductsLoaded)
         {
             return;
         }
 
         List<ProductModel> loaded = await _storageService.LoadProductsAsync();
-        Products.AddRange(loaded);
-        _isLoaded = true;
+        _data.Products.AddRange(loaded);
+        _data.IsProductsLoaded = true;
     }
 
     public async Task SaveAsync()
     {
-        await _storageService.SaveProductsAsync(Products);
+        await _storageService.SaveProductsAsync(_data.Products);
     }
 }

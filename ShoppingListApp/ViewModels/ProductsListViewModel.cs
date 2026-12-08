@@ -10,13 +10,15 @@ public partial class ProductsListViewModel : ObservableObject
 {
     private readonly ProductService _products;
     private readonly CategoryService _categories;
+    private readonly AppDataModel _data;
 
     public ObservableCollection<CategoryViewModel> Categories { get; } = new();
 
-    public ProductsListViewModel(ProductService products, CategoryService categories)
+    public ProductsListViewModel(ProductService products, CategoryService categories, AppDataModel data)
     {
         _products = products;
         _categories = categories;
+        _data = data;
     }
 
     public async Task LoadAsync()
@@ -39,7 +41,7 @@ public partial class ProductsListViewModel : ObservableObject
 
     private void AddProducts()
     {
-        foreach (ProductModel model in _products.Products)
+        foreach (ProductModel model in _data.Products)
         {
             AddProduct(model);
         }

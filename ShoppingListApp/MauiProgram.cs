@@ -1,5 +1,6 @@
 ﻿using CommunityToolkit.Maui;
 using Microsoft.Extensions.Logging;
+using ShoppingListApp.Models;
 using ShoppingListApp.Pages;
 using ShoppingListApp.Services;
 using ShoppingListApp.ViewModels;
@@ -26,11 +27,14 @@ public static class MauiProgram
 #if DEBUG
         builder.Logging.AddDebug();
 #endif
+        builder.Services.AddSingleton<AppDataModel>();
+
         builder.Services.AddSingleton<StorageService>();
         builder.Services.AddSingleton<ProductService>();
         builder.Services.AddSingleton<CategoryService>();
         builder.Services.AddSingleton<StoreService>();
         builder.Services.AddSingleton<RecipeService>();
+
         builder.Services.AddTransient<MainPage>();
         builder.Services.AddTransient<ProductsListPage>();
         builder.Services.AddTransient<ProductsListViewModel>();
