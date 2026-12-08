@@ -18,7 +18,6 @@
             <Label Grid.Column="1" Text="{Binding Products.Count}"
                    Style="{StaticResource Caption}" VerticalOptions="Center" />
 
-            <!-- MaterialIcons strzałka w dół. Gdy kategoria jest zwinięta, obraca się w prawo -->
             <Label Grid.Column="2" Text="&#xE5CF;" Style="{StaticResource Icon}">
                 <Label.Triggers>
                     <DataTrigger TargetType="Label" Binding="{Binding IsExpanded}" Value="False">

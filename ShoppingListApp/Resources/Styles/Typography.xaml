@@ -5,7 +5,6 @@
 
     <!-- ===== Texts ===== -->
 
-    <!-- Big title at the top of every page, like "Counters" in CounterApp -->
     <Style x:Key="PageTitle" TargetType="Label">
         <Setter Property="FontFamily" Value="InterExtraBold" />
         <Setter Property="FontSize" Value="32" />

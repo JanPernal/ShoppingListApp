@@ -36,7 +36,6 @@
                 <Label Text="opcjonalny" Style="{StaticResource Optional}" IsVisible="{Binding IsOptional}" />
             </VerticalStackLayout>
 
-            <!-- "Pigułka" z przyciskami - i + jak w CounterApp -->
             <Border Grid.Column="2" Style="{StaticResource Pill}">
                 <HorizontalStackLayout>
                     <Button Text="−" Style="{StaticResource PillMinus}"
@@ -53,7 +52,7 @@
 
             <!-- Zmiana źródła Komendy do vm listy bo DeleteCommand jest w ProductListViewModel
                 Za pomocą . przekazujemy obiekt obecnego viewmodelu konkretnego produktu -->
-            <!-- MaterialIcons Delete-Icon -->
+
             <Button Grid.Column="3" Text="&#xE872;" Style="{StaticResource DeleteButton}"
                     Command="{Binding Source={RelativeSource AncestorType={x:Type viewModels:ProductsListViewModel}}, Path=DeleteCommand, x:DataType=viewModels:ProductsListViewModel}"
                     CommandParameter="{Binding .}" />
