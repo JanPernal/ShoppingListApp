@@ -15,7 +15,7 @@ public class StorageService
     private async Task SaveAsync<T>(string path, List<T> items)
     {
         string json = JsonSerializer.Serialize(items);
-        await File.WriteAllTextAsync(_productsPath, json);
+        await File.WriteAllTextAsync(path, json);
     }
 
     private async Task<List<T>> LoadAsync<T>(string path)
@@ -58,7 +58,7 @@ public class StorageService
 
     public async Task SaveStoresAsync(List<StoreModel> stores)
     {
-        await  SaveAsync(_storesPath, stores);
+        await SaveAsync(_storesPath, stores);
     }
 
     public async Task<List<StoreModel>> LoadStoresAsync()
@@ -91,6 +91,6 @@ public class StorageService
         {
             return new List<ProductModel>();
         }
-        return await LoadAsync<ProductModel>(_productsPath);
+        return await LoadAsync<ProductModel>(file.FullPath);
     }
 }
