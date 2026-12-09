@@ -14,8 +14,15 @@ public class StorageService
 
     private async Task SaveAsync<T>(string path, List<T> items)
     {
-        string json = JsonSerializer.Serialize(items);
-        await File.WriteAllTextAsync(path, json);
+        try
+        {
+            string json = JsonSerializer.Serialize(items);
+            await File.WriteAllTextAsync(path, json);
+        }
+        catch (IOException)
+        {
+            // The file is busy or the disk is full. We skip this save, the next change will save again.
+        }
     }
 
     private async Task<List<T>> LoadAsync<T>(string path)
@@ -31,6 +38,10 @@ public class StorageService
             return JsonSerializer.Deserialize<List<T>>(json) ?? new List<T>();
         }
         catch (JsonException)
+        {
+            return new List<T>();
+        }
+        catch (IOException)
         {
             return new List<T>();
         }

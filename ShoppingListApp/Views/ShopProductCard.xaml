@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModels="clr-namespace:ShoppingListApp.ViewModels"
+             x:Class="ShoppingListApp.Views.ShopProductCard"
+             x:DataType="viewModels:ProductViewModel">
+    <!-- Wersja karty produktu dla widoku sklepu: bez przycisków -/+ i usuwania -->
+    <Border Style="{StaticResource ItemCard}">
+        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="{StaticResource ColumnSpacing}">
+            <CheckBox Grid.Column="0"
+                      IsChecked="{Binding IsBought}"
+                      VerticalOptions="Center" />
+
+            <VerticalStackLayout Grid.Column="1" Spacing="{StaticResource TinySpacing}" VerticalOptions="Center">
+                <Label Text="{Binding Name}" Style="{StaticResource ItemTitle}" />
+                <HorizontalStackLayout Spacing="{StaticResource SmallSpacing}">
+                    <Label Text="{Binding Category}" Style="{StaticResource Caption}" />
+                    <Label Text="{StaticResource Separator}" Style="{StaticResource Caption}" />
+                    <Label Text="{Binding Store}" Style="{StaticResource Caption}" />
+                </HorizontalStackLayout>
+                <Label Text="{StaticResource OptionalLabel}" Style="{StaticResource Optional}" IsVisible="{Binding IsOptional}" />
+            </VerticalStackLayout>
+
+            <HorizontalStackLayout Grid.Column="2" Spacing="{StaticResource SmallSpacing}" VerticalOptions="Center">
+                <Label Text="{Binding Quantity}" Style="{StaticResource CardTitle}" />
+                <Label Text="{Binding Unit}" Style="{StaticResource Caption}" VerticalOptions="End" />
+            </HorizontalStackLayout>
+        </Grid>
+    </Border>
+</ContentView>

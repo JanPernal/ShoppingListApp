@@ -18,11 +18,6 @@ public class StoreService
         _data.Stores.Add(store);
     }
 
-    public List<string> GetNames()
-    {
-        return _data.Stores.Select(s => s.Name).ToList();
-    }
-
     public bool CanAdd(StoreModel store)
     {
         return string.IsNullOrEmpty(GetStatusMessage(store));
@@ -66,7 +61,7 @@ public class StoreService
 
     private void AddDefaultStores()
     {
-        string[] names = { "Dowolny", "Biedronka", "Lidl", "Żabka", "Auchan", "Aldi" };
+        string[] names = { AppConstants.AnyStore, "Biedronka", "Lidl", "Żabka", "Auchan", "Aldi" };
         foreach (string name in names)
         {
             Add(new StoreModel { Name = name });

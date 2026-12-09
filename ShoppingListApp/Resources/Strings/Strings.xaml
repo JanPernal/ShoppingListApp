@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- ===== Nawigacja (AppShell) ===== -->
+    <x:String x:Key="AppTitle">Lista zakupów</x:String>
+    <x:String x:Key="ListTab">Lista</x:String>
+    <x:String x:Key="ShopTab">Sklep</x:String>
+    <x:String x:Key="AddTab">Dodaj</x:String>
+    <x:String x:Key="RecipesTab">Przepisy</x:String>
+    <x:String x:Key="SettingsTab">Ustawienia</x:String>
+    <x:String x:Key="CategoriesTab">Kategorie</x:String>
+    <x:String x:Key="StoresTab">Sklepy</x:String>
+    <x:String x:Key="ExportImportTab">Eksport / Import</x:String>
+
+    <!-- ===== Lista ===== -->
+    <x:String x:Key="ListTitle">Lista</x:String>
+    <x:String x:Key="NoProducts">Brak produktów</x:String>
+    <x:String x:Key="OptionalLabel">opcjonalny</x:String>
+
+    <!-- ===== Sklep ===== -->
+    <x:String x:Key="ShopTitle">Sklep</x:String>
+    <x:String x:Key="StoreLabel">Sklep</x:String>
+    <x:String x:Key="SortLabel">Sortuj</x:String>
+    <x:String x:Key="AllBought">Wszystko kupione</x:String>
+
+    <!-- ===== Dodaj ===== -->
+    <x:String x:Key="AddTitle">Dodaj</x:String>
+    <x:String x:Key="ProductNamePlaceholder">Nazwa produktu</x:String>
+    <x:String x:Key="QuantityPlaceholder">Ilość</x:String>
+    <x:String x:Key="UnitPickerTitle">Jednostka</x:String>
+    <x:String x:Key="CategoryLabel">Kategoria</x:String>
+    <x:String x:Key="CategoryPickerTitle">Wybierz kategorię</x:String>
+    <x:String x:Key="StorePickerTitle">Wybierz sklep</x:String>
+    <x:String x:Key="OptionalCheckLabel">Opcjonalny</x:String>
+    <x:String x:Key="AddProductButton">Dodaj produkt</x:String>
+
+    <!-- ===== Przepisy ===== -->
+    <x:String x:Key="RecipesTitle">Przepisy</x:String>
+    <x:String x:Key="NoRecipes">Brak przepisów</x:String>
+    <x:String x:Key="AddToListButton">Dodaj składniki do listy</x:String>
+    <x:String x:Key="NewRecipeTitle">Nowy przepis</x:String>
+    <x:String x:Key="RecipeNamePlaceholder">Nazwa przepisu</x:String>
+    <x:String x:Key="RecipeDescriptionPlaceholder">Sposób przygotowania</x:String>
+    <x:String x:Key="IngredientsLabel">Składniki</x:String>
+    <x:String x:Key="NoIngredients">Brak składników</x:String>
+    <x:String x:Key="IngredientNamePlaceholder">Nazwa składnika</x:String>
+    <x:String x:Key="AddIngredientButton">Dodaj składnik</x:String>
+    <x:String x:Key="SaveRecipeButton">Zapisz przepis</x:String>
+
+    <!-- ===== Ustawienia ===== -->
+    <x:String x:Key="SettingsTitle">Ustawienia</x:String>
+    <x:String x:Key="CategoryNamePlaceholder">Nazwa kategorii</x:String>
+    <x:String x:Key="StoreNamePlaceholder">Nazwa sklepu</x:String>
+    <x:String x:Key="AddButton">Dodaj</x:String>
+    <x:String x:Key="ExportTitle">Eksport</x:String>
+    <x:String x:Key="ExportDescription">Zapisz listę zakupów do pliku, aby udostępnić ją innej osobie.</x:String>
+    <x:String x:Key="ExportButton">Eksportuj listę</x:String>
+    <x:String x:Key="ImportTitle">Import</x:String>
+    <x:String x:Key="ImportDescription">Wczytaj listę z pliku. Produkty zostaną dodane do obecnej listy.</x:String>
+    <x:String x:Key="ImportButton">Importuj listę</x:String>
+
+    <!-- ===== Znaki ===== -->
+    <x:String x:Key="Separator">·</x:String>
+    <x:String x:Key="MinusSign">−</x:String>
+    <x:String x:Key="PlusSign">+</x:String>
+
+    <!-- ===== Ikony z czcionki MaterialIcons ===== -->
+    <x:String x:Key="IconList">&#xE896;</x:String>
+    <x:String x:Key="IconCart">&#xE8CC;</x:String>
+    <x:String x:Key="IconAddCircle">&#xE147;</x:String>
+    <x:String x:Key="IconRecipes">&#xE561;</x:String>
+    <x:String x:Key="IconSettings">&#xE8B8;</x:String>
+    <x:String x:Key="IconAdd">&#xE145;</x:String>
+    <x:String x:Key="IconDelete">&#xE872;</x:String>
+    <x:String x:Key="IconExpand">&#xE5CF;</x:String>
+
+    <!-- ===== Listy dla Pickerów ===== -->
+    <x:Array x:Key="Units" Type="{x:Type x:String}">
+        <x:String>szt</x:String>
+        <x:String>g</x:String>
+        <x:String>kg</x:String>
+        <x:String>ml</x:String>
+        <x:String>l</x:String>
+    </x:Array>
+
+    <!-- Kolejność musi się zgadzać z enumem SortOption (Models/SortOption.cs) -->
+    <x:Array x:Key="SortOptions" Type="{x:Type x:String}">
+        <x:String>Kategoria</x:String>
+        <x:String>Nazwa</x:String>
+        <x:String>Ilość</x:String>
+    </x:Array>
+</ResourceDictionary>

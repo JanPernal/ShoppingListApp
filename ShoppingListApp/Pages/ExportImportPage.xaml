@@ -5,26 +5,26 @@
              xmlns:viewModels="clr-namespace:ShoppingListApp.ViewModels"
              x:Class="ShoppingListApp.Pages.ExportImportPage"
              x:DataType="viewModels:ExportImportViewModel"
-             Title="Ustawienia">
-    <VerticalStackLayout Padding="18,18,18,24" Spacing="18">
-        <Border Style="{StaticResource Card}">
-            <VerticalStackLayout Spacing="12">
-                <Label Text="Eksport" Style="{StaticResource CardTitle}" />
-                <Label Text="Zapisz listę zakupów do pliku, aby udostępnić ją innej osobie."
-                       Style="{StaticResource Caption}" />
-                <Button Text="Eksportuj listę" Command="{Binding ExportCommand}" />
-            </VerticalStackLayout>
-        </Border>
+             Title="{StaticResource SettingsTitle}">
+    <ScrollView>
+        <VerticalStackLayout Padding="{StaticResource SubPagePadding}" Spacing="{StaticResource SectionSpacing}">
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="{StaticResource ItemSpacing}">
+                    <Label Text="{StaticResource ExportTitle}" Style="{StaticResource CardTitle}" />
+                    <Label Text="{StaticResource ExportDescription}" Style="{StaticResource Caption}" />
+                    <Button Text="{StaticResource ExportButton}" Command="{Binding ExportCommand}" />
+                </VerticalStackLayout>
+            </Border>
 
-        <Border Style="{StaticResource Card}">
-            <VerticalStackLayout Spacing="12">
-                <Label Text="Import" Style="{StaticResource CardTitle}" />
-                <Label Text="Wczytaj listę z pliku. Produkty zostaną dodane do obecnej listy."
-                       Style="{StaticResource Caption}" />
-                <Button Text="Importuj listę" Command="{Binding ImportCommand}" />
-            </VerticalStackLayout>
-        </Border>
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="{StaticResource ItemSpacing}">
+                    <Label Text="{StaticResource ImportTitle}" Style="{StaticResource CardTitle}" />
+                    <Label Text="{StaticResource ImportDescription}" Style="{StaticResource Caption}" />
+                    <Button Text="{StaticResource ImportButton}" Command="{Binding ImportCommand}" />
+                </VerticalStackLayout>
+            </Border>
 
-        <Label Text="{Binding StatusMessage}" Style="{StaticResource Success}" Margin="12,0" />
-    </VerticalStackLayout>
+            <Label Text="{Binding StatusMessage}" Style="{StaticResource Success}" Margin="{StaticResource TextMargin}" />
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>

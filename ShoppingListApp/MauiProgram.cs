@@ -36,10 +36,10 @@ public static class MauiProgram
         builder.Services.AddSingleton<RecipeService>();
         builder.Services.AddSingleton<NavigationService>();
 
-        builder.Services.AddTransient<MainPage>();
+        builder.Services.AddTransient<AddProductPage>();
         builder.Services.AddTransient<ProductsListPage>();
         builder.Services.AddTransient<ProductsListViewModel>();
-        builder.Services.AddTransient<MainViewModel>();
+        builder.Services.AddTransient<AddProductViewModel>();
         builder.Services.AddTransient<CategoriesPage>();
         builder.Services.AddTransient<CategoriesViewModel>();
         builder.Services.AddTransient<StoresViewModel>();

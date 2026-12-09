@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModels="clr-namespace:ShoppingListApp.ViewModels"
+             xmlns:models="clr-namespace:ShoppingListApp.Models"
+             x:Class="ShoppingListApp.Pages.AddProductPage"
+             x:DataType="viewModels:AddProductViewModel"
+             Shell.NavBarIsVisible="False">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="{StaticResource PagePadding}" Spacing="{StaticResource SectionSpacing}">
+            <Label Text="{StaticResource AddTitle}" Style="{StaticResource PageTitle}" Margin="{StaticResource TitleMargin}" />
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="{StaticResource FieldSpacing}">
+                    <Entry Placeholder="{StaticResource ProductNamePlaceholder}" Text="{Binding Name}" />
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="{StaticResource ItemSpacing}">
+                        <Entry Grid.Column="0" Placeholder="{StaticResource QuantityPlaceholder}"
+                               Keyboard="Numeric" Text="{Binding QuantityText}" />
+                        <Picker Grid.Column="1" Title="{StaticResource UnitPickerTitle}"
+                                ItemsSource="{StaticResource Units}"
+                                SelectedItem="{Binding Unit}" />
+                    </Grid>
+
+                    <Label Text="{StaticResource CategoryLabel}" Style="{StaticResource Caption}" Margin="{StaticResource FieldLabelMargin}" />
+                    <!-- Picker pokazuje obiekty CategoryModel, a na ekranie wyświetla ich Name -->
+                    <Picker Title="{StaticResource CategoryPickerTitle}"
+                            ItemsSource="{Binding Categories}"
+                            ItemDisplayBinding="{Binding Name, x:DataType=models:CategoryModel}"
+                            SelectedItem="{Binding Category}" />
+
+                    <Label Text="{StaticResource StoreLabel}" Style="{StaticResource Caption}" Margin="{StaticResource FieldLabelMargin}" />
+                    <Picker Title="{StaticResource StorePickerTitle}"
+                            ItemsSource="{Binding Stores}"
+                            ItemDisplayBinding="{Binding Name, x:DataType=models:StoreModel}"
+                            SelectedItem="{Binding Store}" />
+
+                    <Grid ColumnDefinitions="*,Auto" Margin="{StaticResource FieldLabelMargin}">
+                        <Label Text="{StaticResource OptionalCheckLabel}" Style="{StaticResource Body}" VerticalOptions="Center" />
+                        <CheckBox Grid.Column="1" IsChecked="{Binding IsOptional}" VerticalOptions="Center" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="{Binding StatusMessage}" Style="{StaticResource Error}" Margin="{StaticResource TextMargin}" />
+            <Button Text="{StaticResource AddProductButton}" Command="{Binding AddCommand}"
+                    HeightRequest="{StaticResource BigButtonHeight}" CornerRadius="{StaticResource BigButtonRadius}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

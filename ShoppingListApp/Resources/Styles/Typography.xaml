@@ -132,6 +132,15 @@
         <Setter Property="Padding" Value="0" />
     </Style>
 
+    <!-- Quantity field between "-" and "+" -->
+    <Style x:Key="PillEntry" TargetType="Entry">
+        <Setter Property="FontFamily" Value="InterExtraBold" />
+        <Setter Property="WidthRequest" Value="40" />
+        <Setter Property="HorizontalTextAlignment" Value="Center" />
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="Keyboard" Value="Numeric" />
+    </Style>
+
     <!-- Red trash icon -->
     <Style x:Key="DeleteButton" TargetType="Button">
         <Setter Property="FontFamily" Value="MaterialIcons" />

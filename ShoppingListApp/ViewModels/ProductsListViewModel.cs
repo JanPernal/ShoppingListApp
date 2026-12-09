@@ -33,9 +33,9 @@ public partial class ProductsListViewModel : ObservableObject
 
     private void AddCategories()
     {
-        foreach (string categoryName in _categories.GetNames())
+        foreach (CategoryModel category in _data.Categories)
         {
-            Categories.Add(new CategoryViewModel(categoryName));
+            Categories.Add(new CategoryViewModel(category.Name));
         }
     }
 

@@ -7,41 +7,41 @@
              x:Class="ShoppingListApp.Pages.RecipesPage"
              x:DataType="viewModels:RecipesViewModel"
              Shell.NavBarIsVisible="False"
-             Padding="18,0">
+             Padding="{StaticResource PageSidePadding}">
     <CollectionView ItemsSource="{Binding Recipes}">
         <CollectionView.ItemsLayout>
-            <LinearItemsLayout Orientation="Vertical" ItemSpacing="18" />
+            <LinearItemsLayout Orientation="Vertical" ItemSpacing="{StaticResource SectionSpacing}" />
         </CollectionView.ItemsLayout>
 
         <CollectionView.Header>
-            <VerticalStackLayout Padding="0,48,0,18">
-                <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,12">
-                    <Label Grid.Column="0" Text="Przepisy" Style="{StaticResource PageTitle}" />
-                    <!-- MaterialIcons Add-Icon -->
-                    <Button Grid.Column="1" Text="&#xE145;" Style="{StaticResource RoundButton}"
+            <VerticalStackLayout Padding="{StaticResource HeaderPadding}">
+                <Grid ColumnDefinitions="*,Auto" Margin="{StaticResource TitleMargin}">
+                    <Label Grid.Column="0" Text="{StaticResource RecipesTitle}" Style="{StaticResource PageTitle}" />
+                    <Button Grid.Column="1" Text="{StaticResource IconAdd}" Style="{StaticResource RoundButton}"
                             Command="{Binding OpenNewRecipeCommand}" />
                 </Grid>
-                <Label Text="{Binding StatusMessage}" Style="{StaticResource Success}" Margin="12,0" />
+                <Label Text="{Binding StatusMessage}" Style="{StaticResource Success}" Margin="{StaticResource TextMargin}" />
             </VerticalStackLayout>
         </CollectionView.Header>
 
         <CollectionView.EmptyView>
-            <Label Text="Brak przepisów" Style="{StaticResource Empty}" />
+            <Label Text="{StaticResource NoRecipes}" Style="{StaticResource Empty}" />
         </CollectionView.EmptyView>
 
         <CollectionView.ItemTemplate>
             <DataTemplate x:DataType="models:RecipeModel">
                 <Border Style="{StaticResource Card}">
-                    <VerticalStackLayout Spacing="8">
+                    <VerticalStackLayout Spacing="{StaticResource FieldSpacing}">
                         <Label Text="{Binding Name}" Style="{StaticResource CardTitle}" />
                         <Label Text="{Binding Description}" Style="{StaticResource Caption}" />
 
-                        <VerticalStackLayout Spacing="4" Margin="0,8" BindableLayout.ItemsSource="{Binding Ingredients}">
+                        <VerticalStackLayout Spacing="{StaticResource SmallSpacing}" Margin="{StaticResource ListMargin}"
+                                             BindableLayout.ItemsSource="{Binding Ingredients}">
                             <BindableLayout.ItemTemplate>
                                 <DataTemplate x:DataType="models:ProductModel">
                                     <Grid ColumnDefinitions="*,Auto">
                                         <Label Text="{Binding Name}" Style="{StaticResource Body}" />
-                                        <HorizontalStackLayout Grid.Column="1" Spacing="4">
+                                        <HorizontalStackLayout Grid.Column="1" Spacing="{StaticResource SmallSpacing}">
                                             <Label Text="{Binding Quantity}" Style="{StaticResource Caption}" />
                                             <Label Text="{Binding Unit}" Style="{StaticResource Caption}" />
                                         </HorizontalStackLayout>
@@ -50,12 +50,17 @@
                             </BindableLayout.ItemTemplate>
                         </VerticalStackLayout>
 
-                        <Button Text="Dodaj składniki do listy"
+                        <Button Text="{StaticResource AddToListButton}"
                                 Command="{Binding Source={RelativeSource AncestorType={x:Type viewModels:RecipesViewModel}}, Path=AddToListCommand, x:DataType=viewModels:RecipesViewModel}"
                                 CommandParameter="{Binding .}" />
                     </VerticalStackLayout>
                 </Border>
             </DataTemplate>
         </CollectionView.ItemTemplate>
+
+        <!-- Pusta przestrzeń na dole, żeby pasek zakładek nie zasłaniał przycisku ostatniego przepisu -->
+        <CollectionView.Footer>
+            <BoxView HeightRequest="{StaticResource BottomSpace}" Color="Transparent" />
+        </CollectionView.Footer>
     </CollectionView>
 </ContentPage>

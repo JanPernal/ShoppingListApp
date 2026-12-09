@@ -3,64 +3,52 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:viewModels="clr-namespace:ShoppingListApp.ViewModels"
+             xmlns:models="clr-namespace:ShoppingListApp.Models"
+             xmlns:views="clr-namespace:ShoppingListApp.Views"
              x:Class="ShoppingListApp.Pages.ShopPage"
              x:DataType="viewModels:ShopViewModel"
              Shell.NavBarIsVisible="False"
-             Padding="18,0">
+             Padding="{StaticResource PageSidePadding}">
     <CollectionView ItemsSource="{Binding Products}">
         <CollectionView.ItemsLayout>
-            <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
+            <LinearItemsLayout Orientation="Vertical" ItemSpacing="{StaticResource ListSpacing}" />
         </CollectionView.ItemsLayout>
 
         <CollectionView.Header>
-            <VerticalStackLayout Padding="0,48,0,18" Spacing="18">
-                <Label Text="Sklep" Style="{StaticResource PageTitle}" Margin="0,0,0,12" />
+            <VerticalStackLayout Padding="{StaticResource HeaderPadding}" Spacing="{StaticResource SectionSpacing}">
+                <Label Text="{StaticResource ShopTitle}" Style="{StaticResource PageTitle}" Margin="{StaticResource TitleMargin}" />
 
-                <Border Style="{StaticResource Card}" Padding="28,16">
-                    <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto" ColumnSpacing="12">
-                        <Label Grid.Row="0" Grid.Column="0" Text="Sklep" Style="{StaticResource Body}" VerticalOptions="Center" />
+                <Border Style="{StaticResource Card}" Padding="{StaticResource CompactCardPadding}">
+                    <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto" ColumnSpacing="{StaticResource ItemSpacing}">
+                        <Label Grid.Row="0" Grid.Column="0" Text="{StaticResource StoreLabel}" Style="{StaticResource Body}" VerticalOptions="Center" />
                         <Picker Grid.Row="0" Grid.Column="1"
                                 ItemsSource="{Binding Stores}"
+                                ItemDisplayBinding="{Binding Name, x:DataType=models:StoreModel}"
                                 SelectedItem="{Binding SelectedStore}" />
 
-                        <Label Grid.Row="1" Grid.Column="0" Text="Sortuj" Style="{StaticResource Body}" VerticalOptions="Center" />
+                        <Label Grid.Row="1" Grid.Column="0" Text="{StaticResource SortLabel}" Style="{StaticResource Body}" VerticalOptions="Center" />
+                        <!-- Teksty opcji są w zasobach, ViewModel dostaje tylko numer wybranej opcji -->
                         <Picker Grid.Row="1" Grid.Column="1"
-                                ItemsSource="{Binding SortOptions}"
-                                SelectedItem="{Binding SelectedSort}" />
+                                ItemsSource="{StaticResource SortOptions}"
+                                SelectedIndex="{Binding SelectedSortIndex}" />
                     </Grid>
                 </Border>
             </VerticalStackLayout>
         </CollectionView.Header>
 
         <CollectionView.EmptyView>
-            <Label Text="Wszystko kupione" Style="{StaticResource Empty}" />
+            <Label Text="{StaticResource AllBought}" Style="{StaticResource Empty}" />
         </CollectionView.EmptyView>
 
         <CollectionView.ItemTemplate>
             <DataTemplate x:DataType="viewModels:ProductViewModel">
-                <Border Style="{StaticResource ItemCard}" Padding="12,14,20,14">
-                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="6">
-                        <CheckBox Grid.Column="0"
-                                  IsChecked="{Binding IsBought}"
-                                  VerticalOptions="Center" />
-
-                        <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
-                            <Label Text="{Binding Name}" Style="{StaticResource ItemTitle}" />
-                            <HorizontalStackLayout Spacing="4">
-                                <Label Text="{Binding Category}" Style="{StaticResource Caption}" />
-                                <Label Text="·" Style="{StaticResource Caption}" />
-                                <Label Text="{Binding Store}" Style="{StaticResource Caption}" />
-                            </HorizontalStackLayout>
-                            <Label Text="opcjonalny" Style="{StaticResource Optional}" IsVisible="{Binding IsOptional}" />
-                        </VerticalStackLayout>
-
-                        <HorizontalStackLayout Grid.Column="2" Spacing="4" VerticalOptions="Center">
-                            <Label Text="{Binding Quantity}" Style="{StaticResource CardTitle}" />
-                            <Label Text="{Binding Unit}" Style="{StaticResource Caption}" VerticalOptions="End" />
-                        </HorizontalStackLayout>
-                    </Grid>
-                </Border>
+                <views:ShopProductCard />
             </DataTemplate>
         </CollectionView.ItemTemplate>
+
+        <!-- Pusta przestrzeń na dole, żeby pasek zakładek nie zasłaniał ostatniego produktu -->
+        <CollectionView.Footer>
+            <BoxView HeightRequest="{StaticResource BottomSpace}" Color="Transparent" />
+        </CollectionView.Footer>
     </CollectionView>
 </ContentPage>

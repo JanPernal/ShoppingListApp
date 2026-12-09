@@ -3,64 +3,58 @@
     x:Class="ShoppingListApp.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:local="clr-namespace:ShoppingListApp"
     xmlns:pages="clr-namespace:ShoppingListApp.Pages"
-    Title="Lista zakupów">
+    Title="{StaticResource AppTitle}">
 
     <!-- Ikony z czcionki MaterialIcons, tak samo jak przyciski w aplikacji -->
     <TabBar>
         <ShellContent
-            Title="Lista"
+            Title="{StaticResource ListTab}"
             ContentTemplate="{DataTemplate pages:ProductsListPage}"
             Route="ProductsListPage">
             <ShellContent.Icon>
-                <!-- list -->
-                <FontImageSource FontFamily="MaterialIcons" Glyph="&#xE896;" />
+                <FontImageSource FontFamily="MaterialIcons" Glyph="{StaticResource IconList}" />
             </ShellContent.Icon>
         </ShellContent>
 
         <ShellContent
-            Title="Sklep"
+            Title="{StaticResource ShopTab}"
             ContentTemplate="{DataTemplate pages:ShopPage}"
             Route="ShopPage">
             <ShellContent.Icon>
-                <!-- shopping_cart -->
-                <FontImageSource FontFamily="MaterialIcons" Glyph="&#xE8CC;" />
+                <FontImageSource FontFamily="MaterialIcons" Glyph="{StaticResource IconCart}" />
             </ShellContent.Icon>
         </ShellContent>
 
         <ShellContent
-            Title="Dodaj"
-            ContentTemplate="{DataTemplate local:MainPage}"
-            Route="MainPage">
+            Title="{StaticResource AddTab}"
+            ContentTemplate="{DataTemplate pages:AddProductPage}"
+            Route="AddProductPage">
             <ShellContent.Icon>
-                <!-- add_circle -->
-                <FontImageSource FontFamily="MaterialIcons" Glyph="&#xE147;" />
+                <FontImageSource FontFamily="MaterialIcons" Glyph="{StaticResource IconAddCircle}" />
             </ShellContent.Icon>
         </ShellContent>
 
         <ShellContent
-            Title="Przepisy"
+            Title="{StaticResource RecipesTab}"
             ContentTemplate="{DataTemplate pages:RecipesPage}"
             Route="RecipesPage">
             <ShellContent.Icon>
-                <!-- restaurant_menu -->
-                <FontImageSource FontFamily="MaterialIcons" Glyph="&#xE561;" />
+                <FontImageSource FontFamily="MaterialIcons" Glyph="{StaticResource IconRecipes}" />
             </ShellContent.Icon>
         </ShellContent>
 
-        <Tab Title="Ustawienia">
+        <Tab Title="{StaticResource SettingsTab}">
             <Tab.Icon>
-                <!-- settings -->
-                <FontImageSource FontFamily="MaterialIcons" Glyph="&#xE8B8;" />
+                <FontImageSource FontFamily="MaterialIcons" Glyph="{StaticResource IconSettings}" />
             </Tab.Icon>
-            <ShellContent Title="Kategorie"
+            <ShellContent Title="{StaticResource CategoriesTab}"
                           ContentTemplate="{DataTemplate pages:CategoriesPage}"
                           Route="CategoriesPage" />
-            <ShellContent Title="Sklepy"
+            <ShellContent Title="{StaticResource StoresTab}"
                           ContentTemplate="{DataTemplate pages:StoresPage}"
                           Route="StoresPage" />
-            <ShellContent Title="Eksport / Import"
+            <ShellContent Title="{StaticResource ExportImportTab}"
                           ContentTemplate="{DataTemplate pages:ExportImportPage}"
                           Route="ExportImportPage" />
         </Tab>

@@ -1,11 +1,12 @@
-﻿using ShoppingListApp.ViewModels;
+using ShoppingListApp.ViewModels;
 
-namespace ShoppingListApp;
+namespace ShoppingListApp.Pages;
 
-public partial class MainPage : ContentPage
+public partial class AddProductPage : ContentPage
 {
-    private readonly MainViewModel _viewModel;
-    public MainPage(MainViewModel viewModel)
+    private readonly AddProductViewModel _viewModel;
+
+    public AddProductPage(AddProductViewModel viewModel)
     {
         InitializeComponent();
         _viewModel = viewModel;

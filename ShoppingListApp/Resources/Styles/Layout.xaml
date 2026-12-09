@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- ===== Odstępy stron ===== -->
+    <!-- Dół 120, żeby dolny pasek zakładek nie zasłaniał ostatniego elementu -->
+    <Thickness x:Key="PagePadding">18,48,18,120</Thickness>
+    <Thickness x:Key="SubPagePadding">18,18,18,120</Thickness>
+    <Thickness x:Key="PageSidePadding">18,0</Thickness>
+    <Thickness x:Key="HeaderPadding">0,48,0,18</Thickness>
+    <Thickness x:Key="SettingsHeaderPadding">0,18,0,18</Thickness>
+    <x:Double x:Key="BottomSpace">120</x:Double>
+
+    <!-- ===== Odstępy między elementami ===== -->
+    <x:Double x:Key="SectionSpacing">18</x:Double>
+    <x:Double x:Key="ItemSpacing">12</x:Double>
+    <x:Double x:Key="ListSpacing">10</x:Double>
+    <x:Double x:Key="FieldSpacing">8</x:Double>
+    <x:Double x:Key="ColumnSpacing">6</x:Double>
+    <x:Double x:Key="SmallSpacing">4</x:Double>
+    <x:Double x:Key="TinySpacing">2</x:Double>
+
+    <!-- ===== Marginesy ===== -->
+    <Thickness x:Key="TitleMargin">0,0,0,12</Thickness>
+    <Thickness x:Key="TextMargin">12,0</Thickness>
+    <Thickness x:Key="FieldLabelMargin">4,8,0,0</Thickness>
+    <Thickness x:Key="ButtonTopMargin">0,8,0,0</Thickness>
+    <Thickness x:Key="ListMargin">0,8</Thickness>
+
+    <!-- ===== Karty ===== -->
+    <Thickness x:Key="CompactCardPadding">28,18</Thickness>
+    <Thickness x:Key="SettingsItemPadding">24,16</Thickness>
+    <Thickness x:Key="CategoryHeaderPadding">8,12,4,0</Thickness>
+
+    <!-- ===== Rozmiary ===== -->
+    <x:Double x:Key="BigButtonHeight">56</x:Double>
+    <x:Int32 x:Key="BigButtonRadius">28</x:Int32>
+    <x:Double x:Key="EditorHeight">110</x:Double>
+
+    <!-- ===== Wartości dla DataTriggerów ===== -->
+    <x:Double x:Key="BoughtOpacity">0.5</x:Double>
+    <x:Double x:Key="CollapsedRotation">-90</x:Double>
+</ResourceDictionary>

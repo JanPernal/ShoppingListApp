@@ -18,11 +18,6 @@ public class CategoryService
         _data.Categories.Add(category);
     }
 
-    public List<string> GetNames()
-    {
-        return _data.Categories.Select(c => c.Name).ToList();
-    }
-
     public bool CanAdd(CategoryModel category)
     {
         return string.IsNullOrEmpty(GetStatusMessage(category));
@@ -66,7 +61,7 @@ public class CategoryService
 
     private void AddDefaultCategories()
     {
-        string[] names = { "Nabiał", "Warzywa", "Owoce", "Pieczywo", "Mięso", "Napoje", "Chemia", "Inne" };
+        string[] names = { "Nabiał", "Warzywa", "Owoce", "Pieczywo", "Mięso", "Napoje", "Chemia", AppConstants.DefaultCategory };
         foreach (string name in names)
         {
             Add(new CategoryModel { Name = name });

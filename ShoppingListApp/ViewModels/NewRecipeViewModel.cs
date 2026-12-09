@@ -12,24 +12,26 @@ public partial class NewRecipeViewModel : ObservableObject
     private readonly ProductService _products;
     private readonly CategoryService _categories;
     private readonly NavigationService _navigation;
+    private readonly AppDataModel _data;
 
     public ObservableCollection<ProductModel> Ingredients { get; } = new();
-    public ObservableCollection<string> Categories { get; } = new();
+    public ObservableCollection<CategoryModel> Categories { get; } = new();
 
     [ObservableProperty] private string name = string.Empty;
     [ObservableProperty] private string description = string.Empty;
     [ObservableProperty] private string ingredientName = string.Empty;
     [ObservableProperty] private string ingredientQuantityText = string.Empty;
-    [ObservableProperty] private string ingredientUnit = "szt";
-    [ObservableProperty] private string ingredientCategory = string.Empty;
+    [ObservableProperty] private string ingredientUnit = AppConstants.DefaultUnit;
+    [ObservableProperty] private CategoryModel? ingredientCategory;
     [ObservableProperty] private string statusMessage = string.Empty;
 
-    public NewRecipeViewModel(RecipeService recipes, ProductService products, CategoryService categories, NavigationService navigation)
+    public NewRecipeViewModel(RecipeService recipes, ProductService products, CategoryService categories, NavigationService navigation, AppDataModel data)
     {
         _recipes = recipes;
         _products = products;
         _categories = categories;
         _navigation = navigation;
+        _data = data;
     }
 
     public async Task LoadAsync()
@@ -42,9 +44,9 @@ public partial class NewRecipeViewModel : ObservableObject
     private void LoadCategories()
     {
         Categories.Clear();
-        foreach (string categoryName in _categories.GetNames())
+        foreach (CategoryModel category in _data.Categories)
         {
-            Categories.Add(categoryName);
+            Categories.Add(category);
         }
     }
 
@@ -56,7 +58,7 @@ public partial class NewRecipeViewModel : ObservableObject
             Name = IngredientName,
             Quantity = GetIngredientQuantity(),
             Unit = IngredientUnit,
-            CategoryName = IngredientCategory
+            CategoryName = GetIngredientCategoryName()
         };
 
         StatusMessage = _products.GetStatusMessage(ingredient);
@@ -74,11 +76,20 @@ public partial class NewRecipeViewModel : ObservableObject
         return quantity;
     }
 
+    private string GetIngredientCategoryName()
+    {
+        if (IngredientCategory == null)
+        {
+            return string.Empty;
+        }
+        return IngredientCategory.Name;
+    }
+
     private void ClearIngredient()
     {
         IngredientName = string.Empty;
         IngredientQuantityText = string.Empty;
-        IngredientUnit = "szt";
+        IngredientUnit = AppConstants.DefaultUnit;
         StatusMessage = string.Empty;
     }
 

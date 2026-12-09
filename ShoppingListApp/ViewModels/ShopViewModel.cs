@@ -10,13 +10,13 @@ public partial class ShopViewModel : ObservableObject
     private readonly ProductService _products;
     private readonly StoreService _stores;
     private readonly AppDataModel _data;
+    private readonly StoreModel _allStores = new StoreModel { Name = AppConstants.AllStores };
 
     public ObservableCollection<ProductViewModel> Products { get; } = new();
-    public ObservableCollection<string> Stores { get; } = new();
-    public List<string> SortOptions { get; } = new() { "Kategoria", "Nazwa", "Ilość" };
+    public ObservableCollection<StoreModel> Stores { get; } = new();
 
-    [ObservableProperty] private string selectedStore = "Wszystkie";
-    [ObservableProperty] private string selectedSort = "Kategoria";
+    [ObservableProperty] private StoreModel? selectedStore;
+    [ObservableProperty] private int selectedSortIndex;
 
     public ShopViewModel(ProductService products, StoreService stores, AppDataModel data)
     {
@@ -30,26 +30,26 @@ public partial class ShopViewModel : ObservableObject
         await _products.LoadAsync();
         await _stores.LoadAsync();
         LoadStores();
-        SelectedStore = "Wszystkie";
+        SelectedStore = _allStores;
         ShowProducts();
     }
 
     private void LoadStores()
     {
         Stores.Clear();
-        Stores.Add("Wszystkie");
-        foreach (string storeName in _stores.GetNames())
+        Stores.Add(_allStores);
+        foreach (StoreModel store in _data.Stores)
         {
-            Stores.Add(storeName);
+            Stores.Add(store);
         }
     }
 
-    partial void OnSelectedStoreChanged(string value)
+    partial void OnSelectedStoreChanged(StoreModel? value)
     {
         ShowProducts();
     }
 
-    partial void OnSelectedSortChanged(string value)
+    partial void OnSelectedSortIndexChanged(int value)
     {
         ShowProducts();
     }
@@ -66,13 +66,14 @@ public partial class ShopViewModel : ObservableObject
     private List<ProductModel> GetSortedProducts()
     {
         List<ProductModel> visible = _data.Products.Where(p => IsVisible(p)).ToList();
-        switch (SelectedSort)
+        SortOption sort = (SortOption)SelectedSortIndex;
+        switch (sort)
         {
-            case "Nazwa":
+            case SortOption.Name:
             {
                 return visible.OrderBy(p => p.Name).ToList();
             }
-            case "Ilość":
+            case SortOption.Quantity:
             {
                 return visible.OrderBy(p => p.Quantity).ToList();
             }
@@ -90,9 +91,10 @@ public partial class ShopViewModel : ObservableObject
 
     private bool MatchesStore(ProductModel product)
     {
-        return SelectedStore == "Wszystkie"
-               || product.StoreName == SelectedStore
-               || product.StoreName == "Dowolny";
+        return SelectedStore == null
+               || SelectedStore == _allStores
+               || product.Store == SelectedStore
+               || product.StoreName == AppConstants.AnyStore;
     }
 
     private void AddProduct(ProductModel model)

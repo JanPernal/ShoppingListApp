@@ -9,17 +9,17 @@
         <!-- Ustawienie większej przezroczystości produktu gdy jest kupiony -->
         <Border.Triggers>
             <DataTrigger TargetType="Border" Binding="{Binding IsBought}" Value="True">
-                <Setter Property="Opacity" Value="0.5" />
+                <Setter Property="Opacity" Value="{StaticResource BoughtOpacity}" />
             </DataTrigger>
         </Border.Triggers>
 
-        <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="6">
+        <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="{StaticResource ColumnSpacing}">
 
             <CheckBox Grid.Column="0"
                       IsChecked="{Binding IsBought}"
                       VerticalOptions="Center" />
 
-            <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+            <VerticalStackLayout Grid.Column="1" Spacing="{StaticResource TinySpacing}" VerticalOptions="Center">
                 <Label Text="{Binding Name}" Style="{StaticResource ItemTitle}">
                     <!-- Przekreślenie nazwy produktu gdy został kupiony -->
                     <Label.Triggers>
@@ -28,32 +28,27 @@
                         </DataTrigger>
                     </Label.Triggers>
                 </Label>
-                <HorizontalStackLayout Spacing="4">
+                <HorizontalStackLayout Spacing="{StaticResource SmallSpacing}">
                     <Label Text="{Binding Unit}" Style="{StaticResource Caption}" />
-                    <Label Text="·" Style="{StaticResource Caption}" />
+                    <Label Text="{StaticResource Separator}" Style="{StaticResource Caption}" />
                     <Label Text="{Binding Store}" Style="{StaticResource Caption}" />
                 </HorizontalStackLayout>
-                <Label Text="opcjonalny" Style="{StaticResource Optional}" IsVisible="{Binding IsOptional}" />
+                <Label Text="{StaticResource OptionalLabel}" Style="{StaticResource Optional}" IsVisible="{Binding IsOptional}" />
             </VerticalStackLayout>
 
             <Border Grid.Column="2" Style="{StaticResource Pill}">
                 <HorizontalStackLayout>
-                    <Button Text="−" Style="{StaticResource PillMinus}"
+                    <Button Text="{StaticResource MinusSign}" Style="{StaticResource PillMinus}"
                             Command="{Binding DecrementCommand}" />
-                    <Entry WidthRequest="40" Keyboard="Numeric"
-                           FontFamily="InterExtraBold"
-                           HorizontalTextAlignment="Center"
-                           BackgroundColor="Transparent"
-                           Text="{Binding Quantity}" />
-                    <Button Text="+" Style="{StaticResource PillPlus}"
+                    <Entry Style="{StaticResource PillEntry}" Text="{Binding Quantity}" />
+                    <Button Text="{StaticResource PlusSign}" Style="{StaticResource PillPlus}"
                             Command="{Binding IncrementCommand}" />
                 </HorizontalStackLayout>
             </Border>
 
             <!-- Zmiana źródła Komendy do vm listy bo DeleteCommand jest w ProductListViewModel
                 Za pomocą . przekazujemy obiekt obecnego viewmodelu konkretnego produktu -->
-
-            <Button Grid.Column="3" Text="&#xE872;" Style="{StaticResource DeleteButton}"
+            <Button Grid.Column="3" Text="{StaticResource IconDelete}" Style="{StaticResource DeleteButton}"
                     Command="{Binding Source={RelativeSource AncestorType={x:Type viewModels:ProductsListViewModel}}, Path=DeleteCommand, x:DataType=viewModels:ProductsListViewModel}"
                     CommandParameter="{Binding .}" />
         </Grid>
