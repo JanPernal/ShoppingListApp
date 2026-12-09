@@ -34,7 +34,7 @@
         </CollectionView.ItemTemplate>
 
         <CollectionView.Footer>
-            <BoxView HeightRequest="{StaticResource BottomSpace}" Color="Transparent" />
+            <BoxView HeightRequest="{StaticResource BottomSpace}" Color="{StaticResource PageBackground}" />
         </CollectionView.Footer>
     </CollectionView>
 </ContentPage>
